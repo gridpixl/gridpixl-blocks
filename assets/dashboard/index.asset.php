@@ -1,0 +1,1 @@
+<?php return array('dependencies' => array('gridpixl-blocks-shared', 'react', 'react-jsx-runtime', 'wp-api-fetch', 'wp-block-editor', 'wp-blocks', 'wp-components', 'wp-data', 'wp-element', 'wp-i18n', 'wp-primitives'), 'version' => '14e232badb018b35b8b0');

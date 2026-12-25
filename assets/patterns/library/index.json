@@ -1,0 +1,848 @@
+{
+    "categories": [
+        {
+            "slug": "hero",
+            "name": "Hero"
+        },
+        {
+            "slug": "about",
+            "name": "About"
+        },
+        {
+            "slug": "features",
+            "name": "Features"
+        },
+        {
+            "slug": "services",
+            "name": "Services"
+        },
+        {
+            "slug": "portfolio",
+            "name": "Portfolio"
+        },
+        {
+            "slug": "gallery",
+            "name": "Gallery"
+        },
+        {
+            "slug": "testimonials",
+            "name": "Testimonials"
+        },
+        {
+            "slug": "team",
+            "name": "Team"
+        },
+        {
+            "slug": "pricing",
+            "name": "Pricing"
+        },
+        {
+            "slug": "stats",
+            "name": "Stats"
+        },
+        {
+            "slug": "call-to-action",
+            "name": "Call to action"
+        },
+        {
+            "slug": "process",
+            "name": "Process"
+        },
+        {
+            "slug": "blog",
+            "name": "Blog"
+        },
+        {
+            "slug": "contact",
+            "name": "Contact"
+        },
+        {
+            "slug": "shop",
+            "name": "Shop"
+        },
+        {
+            "slug": "utility-pages",
+            "name": "Utility pages"
+        },
+        {
+            "slug": "footer",
+            "name": "Footer"
+        }
+    ],
+    "patterns": [
+        {
+            "id": "hero-centered-statement-with-wide-photo",
+            "title": "Centered statement with wide photo",
+            "type": "section",
+            "categories": [
+                "hero"
+            ],
+            "keywords": []
+        },
+        {
+            "id": "hero-split-text-and-tall-photo",
+            "title": "Split text and tall photo",
+            "type": "section",
+            "categories": [
+                "hero"
+            ],
+            "keywords": []
+        },
+        {
+            "id": "hero-full-photo-with-text-at-the-base",
+            "title": "Full photo with text at the base",
+            "type": "section",
+            "categories": [
+                "hero"
+            ],
+            "keywords": []
+        },
+        {
+            "id": "hero-oversized-type-with-project-index",
+            "title": "Oversized type with project index",
+            "type": "section",
+            "categories": [
+                "hero"
+            ],
+            "keywords": []
+        },
+        {
+            "id": "hero-dark-hero-with-key-numbers",
+            "title": "Dark hero with key numbers",
+            "type": "section",
+            "categories": [
+                "hero"
+            ],
+            "keywords": []
+        },
+        {
+            "id": "hero-bento-hero",
+            "title": "Bento hero",
+            "type": "section",
+            "categories": [
+                "hero"
+            ],
+            "keywords": []
+        },
+        {
+            "id": "hero-staggered-photo-trio",
+            "title": "Staggered photo trio",
+            "type": "section",
+            "categories": [
+                "hero"
+            ],
+            "keywords": []
+        },
+        {
+            "id": "hero-product-hero-with-task-card",
+            "title": "Product hero with task card",
+            "type": "section",
+            "categories": [
+                "hero"
+            ],
+            "keywords": []
+        },
+        {
+            "id": "hero-launch-hero-with-feature-strip",
+            "title": "Launch hero with feature strip",
+            "type": "section",
+            "categories": [
+                "hero"
+            ],
+            "keywords": []
+        },
+        {
+            "id": "about-large-statement-with-photo-row",
+            "title": "Large statement with photo row",
+            "type": "section",
+            "categories": [
+                "about"
+            ],
+            "keywords": []
+        },
+        {
+            "id": "about-story-with-photo-and-numbers",
+            "title": "Story with photo and numbers",
+            "type": "section",
+            "categories": [
+                "about"
+            ],
+            "keywords": []
+        },
+        {
+            "id": "about-values-on-a-dark-panel",
+            "title": "Values on a dark panel",
+            "type": "section",
+            "categories": [
+                "about"
+            ],
+            "keywords": []
+        },
+        {
+            "id": "about-timeline",
+            "title": "Timeline",
+            "type": "section",
+            "categories": [
+                "about"
+            ],
+            "keywords": []
+        },
+        {
+            "id": "about-mission-over-photo",
+            "title": "Mission over photo",
+            "type": "section",
+            "categories": [
+                "about"
+            ],
+            "keywords": []
+        },
+        {
+            "id": "features-three-icon-cards",
+            "title": "Three icon cards",
+            "type": "section",
+            "categories": [
+                "features"
+            ],
+            "keywords": []
+        },
+        {
+            "id": "features-bento-with-photo-and-colour",
+            "title": "Bento with photo and colour",
+            "type": "section",
+            "categories": [
+                "features"
+            ],
+            "keywords": []
+        },
+        {
+            "id": "features-list-beside-photo",
+            "title": "List beside photo",
+            "type": "section",
+            "categories": [
+                "features"
+            ],
+            "keywords": []
+        },
+        {
+            "id": "features-alternating-rows",
+            "title": "Alternating rows",
+            "type": "section",
+            "categories": [
+                "features"
+            ],
+            "keywords": []
+        },
+        {
+            "id": "features-four-columns-with-lines",
+            "title": "Four columns with lines",
+            "type": "section",
+            "categories": [
+                "features"
+            ],
+            "keywords": []
+        },
+        {
+            "id": "features-dark-icon-grid",
+            "title": "Dark icon grid",
+            "type": "section",
+            "categories": [
+                "features"
+            ],
+            "keywords": []
+        },
+        {
+            "id": "features-checklist-columns",
+            "title": "Checklist columns",
+            "type": "section",
+            "categories": [
+                "features"
+            ],
+            "keywords": []
+        },
+        {
+            "id": "features-before-and-after-comparison",
+            "title": "Before and after comparison",
+            "type": "section",
+            "categories": [
+                "features"
+            ],
+            "keywords": []
+        },
+        {
+            "id": "features-stacked-wide-panels",
+            "title": "Stacked wide panels",
+            "type": "section",
+            "categories": [
+                "features"
+            ],
+            "keywords": []
+        },
+        {
+            "id": "services-large-rows-with-arrows",
+            "title": "Large rows with arrows",
+            "type": "section",
+            "categories": [
+                "services"
+            ],
+            "keywords": []
+        },
+        {
+            "id": "services-photo-cards",
+            "title": "Photo cards",
+            "type": "section",
+            "categories": [
+                "services"
+            ],
+            "keywords": []
+        },
+        {
+            "id": "services-numbered-dark-columns",
+            "title": "Numbered dark columns",
+            "type": "section",
+            "categories": [
+                "services"
+            ],
+            "keywords": []
+        },
+        {
+            "id": "services-coloured-service-panels",
+            "title": "Coloured service panels",
+            "type": "section",
+            "categories": [
+                "services"
+            ],
+            "keywords": []
+        },
+        {
+            "id": "services-treatment-list-with-prices",
+            "title": "Treatment list with prices",
+            "type": "section",
+            "categories": [
+                "services"
+            ],
+            "keywords": []
+        },
+        {
+            "id": "services-icon-rows-in-two-columns",
+            "title": "Icon rows in two columns",
+            "type": "section",
+            "categories": [
+                "services"
+            ],
+            "keywords": []
+        },
+        {
+            "id": "services-service-with-photo-background",
+            "title": "Service with photo background",
+            "type": "section",
+            "categories": [
+                "services"
+            ],
+            "keywords": []
+        },
+        {
+            "id": "portfolio-staggered-two-columns",
+            "title": "Staggered two columns",
+            "type": "section",
+            "categories": [
+                "portfolio"
+            ],
+            "keywords": []
+        },
+        {
+            "id": "portfolio-uniform-three-column-grid",
+            "title": "Uniform three-column grid",
+            "type": "section",
+            "categories": [
+                "portfolio"
+            ],
+            "keywords": []
+        },
+        {
+            "id": "portfolio-dark-case-grid",
+            "title": "Dark case grid",
+            "type": "section",
+            "categories": [
+                "portfolio"
+            ],
+            "keywords": []
+        },
+        {
+            "id": "portfolio-featured-case-study",
+            "title": "Featured case study",
+            "type": "section",
+            "categories": [
+                "portfolio"
+            ],
+            "keywords": []
+        },
+        {
+            "id": "portfolio-two-edge-to-edge-projects",
+            "title": "Two edge-to-edge projects",
+            "type": "section",
+            "categories": [
+                "portfolio"
+            ],
+            "keywords": []
+        },
+        {
+            "id": "portfolio-one-large-and-two-small",
+            "title": "One large and two small",
+            "type": "section",
+            "categories": [
+                "portfolio"
+            ],
+            "keywords": []
+        },
+        {
+            "id": "portfolio-project-results",
+            "title": "Project results",
+            "type": "section",
+            "categories": [
+                "portfolio"
+            ],
+            "keywords": []
+        },
+        {
+            "id": "gallery-mosaic-columns",
+            "title": "Mosaic columns",
+            "type": "section",
+            "categories": [
+                "gallery"
+            ],
+            "keywords": []
+        },
+        {
+            "id": "gallery-edge-to-edge-strip",
+            "title": "Edge-to-edge strip",
+            "type": "section",
+            "categories": [
+                "gallery"
+            ],
+            "keywords": []
+        },
+        {
+            "id": "gallery-arched-frames",
+            "title": "Arched frames",
+            "type": "section",
+            "categories": [
+                "gallery"
+            ],
+            "keywords": []
+        },
+        {
+            "id": "testimonials-one-large-quote",
+            "title": "One large quote",
+            "type": "section",
+            "categories": [
+                "testimonials"
+            ],
+            "keywords": []
+        },
+        {
+            "id": "testimonials-three-quote-cards",
+            "title": "Three quote cards",
+            "type": "section",
+            "categories": [
+                "testimonials"
+            ],
+            "keywords": []
+        },
+        {
+            "id": "testimonials-quote-beside-photo",
+            "title": "Quote beside photo",
+            "type": "section",
+            "categories": [
+                "testimonials"
+            ],
+            "keywords": []
+        },
+        {
+            "id": "testimonials-two-quotes-on-dark",
+            "title": "Two quotes on dark",
+            "type": "section",
+            "categories": [
+                "testimonials"
+            ],
+            "keywords": []
+        },
+        {
+            "id": "testimonials-quote-wall",
+            "title": "Quote wall",
+            "type": "section",
+            "categories": [
+                "testimonials"
+            ],
+            "keywords": []
+        },
+        {
+            "id": "testimonials-rating-strip",
+            "title": "Rating strip",
+            "type": "section",
+            "categories": [
+                "testimonials"
+            ],
+            "keywords": []
+        },
+        {
+            "id": "testimonials-quote-with-result-number",
+            "title": "Quote with result number",
+            "type": "section",
+            "categories": [
+                "testimonials"
+            ],
+            "keywords": []
+        },
+        {
+            "id": "team-lead-note-with-photo",
+            "title": "Lead note with photo",
+            "type": "section",
+            "categories": [
+                "team"
+            ],
+            "keywords": []
+        },
+        {
+            "id": "team-dark-team-cards",
+            "title": "Dark team cards",
+            "type": "section",
+            "categories": [
+                "team"
+            ],
+            "keywords": []
+        },
+        {
+            "id": "team-open-roles",
+            "title": "Open roles",
+            "type": "section",
+            "categories": [
+                "team"
+            ],
+            "keywords": []
+        },
+        {
+            "id": "pricing-three-plans",
+            "title": "Three plans",
+            "type": "section",
+            "categories": [
+                "pricing"
+            ],
+            "keywords": []
+        },
+        {
+            "id": "pricing-two-plans-beside-text",
+            "title": "Two plans beside text",
+            "type": "section",
+            "categories": [
+                "pricing"
+            ],
+            "keywords": []
+        },
+        {
+            "id": "pricing-one-plan-with-full-list",
+            "title": "One plan with full list",
+            "type": "section",
+            "categories": [
+                "pricing"
+            ],
+            "keywords": []
+        },
+        {
+            "id": "pricing-plan-comparison-table",
+            "title": "Plan comparison table",
+            "type": "section",
+            "categories": [
+                "pricing"
+            ],
+            "keywords": []
+        },
+        {
+            "id": "pricing-dark-package-cards",
+            "title": "Dark package cards",
+            "type": "section",
+            "categories": [
+                "pricing"
+            ],
+            "keywords": []
+        },
+        {
+            "id": "pricing-menu-with-prices",
+            "title": "Menu with prices",
+            "type": "section",
+            "categories": [
+                "pricing"
+            ],
+            "keywords": []
+        },
+        {
+            "id": "stats-four-numbers-in-a-row",
+            "title": "Four numbers in a row",
+            "type": "section",
+            "categories": [
+                "stats"
+            ],
+            "keywords": []
+        },
+        {
+            "id": "stats-one-big-number",
+            "title": "One big number",
+            "type": "section",
+            "categories": [
+                "stats"
+            ],
+            "keywords": []
+        },
+        {
+            "id": "stats-coloured-number-cards",
+            "title": "Coloured number cards",
+            "type": "section",
+            "categories": [
+                "stats"
+            ],
+            "keywords": []
+        },
+        {
+            "id": "stats-numbers-over-photo",
+            "title": "Numbers over photo",
+            "type": "section",
+            "categories": [
+                "stats"
+            ],
+            "keywords": []
+        },
+        {
+            "id": "stats-bordered-number-grid",
+            "title": "Bordered number grid",
+            "type": "section",
+            "categories": [
+                "stats"
+            ],
+            "keywords": []
+        },
+        {
+            "id": "call-to-action-centered-with-two-buttons",
+            "title": "Centered with two buttons",
+            "type": "section",
+            "categories": [
+                "call-to-action"
+            ],
+            "keywords": []
+        },
+        {
+            "id": "call-to-action-rounded-colour-panel",
+            "title": "Rounded colour panel",
+            "type": "section",
+            "categories": [
+                "call-to-action"
+            ],
+            "keywords": []
+        },
+        {
+            "id": "call-to-action-photo-with-centered-call",
+            "title": "Photo with centered call",
+            "type": "section",
+            "categories": [
+                "call-to-action"
+            ],
+            "keywords": []
+        },
+        {
+            "id": "call-to-action-split-with-photo",
+            "title": "Split with photo",
+            "type": "section",
+            "categories": [
+                "call-to-action"
+            ],
+            "keywords": []
+        },
+        {
+            "id": "call-to-action-slim-bar",
+            "title": "Slim bar",
+            "type": "section",
+            "categories": [
+                "call-to-action"
+            ],
+            "keywords": []
+        },
+        {
+            "id": "call-to-action-oversized-link",
+            "title": "Oversized link",
+            "type": "section",
+            "categories": [
+                "call-to-action"
+            ],
+            "keywords": []
+        },
+        {
+            "id": "process-four-numbered-steps",
+            "title": "Four numbered steps",
+            "type": "section",
+            "categories": [
+                "process"
+            ],
+            "keywords": []
+        },
+        {
+            "id": "process-steps-beside-photo",
+            "title": "Steps beside photo",
+            "type": "section",
+            "categories": [
+                "process"
+            ],
+            "keywords": []
+        },
+        {
+            "id": "process-rising-steps",
+            "title": "Rising steps",
+            "type": "section",
+            "categories": [
+                "process"
+            ],
+            "keywords": []
+        },
+        {
+            "id": "process-dark-process-rows",
+            "title": "Dark process rows",
+            "type": "section",
+            "categories": [
+                "process"
+            ],
+            "keywords": []
+        },
+        {
+            "id": "blog-newsletter-invitation",
+            "title": "Newsletter invitation",
+            "type": "section",
+            "categories": [
+                "blog"
+            ],
+            "keywords": []
+        },
+        {
+            "id": "contact-details-beside-photo",
+            "title": "Details beside photo",
+            "type": "section",
+            "categories": [
+                "contact"
+            ],
+            "keywords": []
+        },
+        {
+            "id": "contact-opening-hours",
+            "title": "Opening hours",
+            "type": "section",
+            "categories": [
+                "contact"
+            ],
+            "keywords": []
+        },
+        {
+            "id": "contact-three-contact-cards",
+            "title": "Three contact cards",
+            "type": "section",
+            "categories": [
+                "contact"
+            ],
+            "keywords": []
+        },
+        {
+            "id": "contact-office-locations",
+            "title": "Office locations",
+            "type": "section",
+            "categories": [
+                "contact"
+            ],
+            "keywords": []
+        },
+        {
+            "id": "shop-four-products",
+            "title": "Four products",
+            "type": "section",
+            "categories": [
+                "shop"
+            ],
+            "keywords": []
+        },
+        {
+            "id": "shop-single-product-feature",
+            "title": "Single product feature",
+            "type": "section",
+            "categories": [
+                "shop"
+            ],
+            "keywords": []
+        },
+        {
+            "id": "shop-category-tiles",
+            "title": "Category tiles",
+            "type": "section",
+            "categories": [
+                "shop"
+            ],
+            "keywords": []
+        },
+        {
+            "id": "shop-store-promises",
+            "title": "Store promises",
+            "type": "section",
+            "categories": [
+                "shop"
+            ],
+            "keywords": []
+        },
+        {
+            "id": "shop-seasonal-offer",
+            "title": "Seasonal offer",
+            "type": "section",
+            "categories": [
+                "shop"
+            ],
+            "keywords": []
+        },
+        {
+            "id": "utility-pages-404-page",
+            "title": "404 page",
+            "type": "page",
+            "categories": [
+                "utility-pages"
+            ],
+            "keywords": []
+        },
+        {
+            "id": "utility-pages-coming-soon",
+            "title": "Coming soon",
+            "type": "page",
+            "categories": [
+                "utility-pages"
+            ],
+            "keywords": []
+        },
+        {
+            "id": "footer-columns-on-light",
+            "title": "Columns on light",
+            "type": "section",
+            "categories": [
+                "footer"
+            ],
+            "keywords": []
+        },
+        {
+            "id": "footer-centered-minimal",
+            "title": "Centered minimal",
+            "type": "section",
+            "categories": [
+                "footer"
+            ],
+            "keywords": []
+        },
+        {
+            "id": "footer-colour-footer-with-hours",
+            "title": "Colour footer with hours",
+            "type": "section",
+            "categories": [
+                "footer"
+            ],
+            "keywords": []
+        }
+    ]
+}

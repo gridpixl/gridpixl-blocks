@@ -1,0 +1,9 @@
+{
+    "name": "@gridpixl-blocks/blocks",
+    "version": "1.0.0",
+    "private": true,
+    "scripts": {
+        "build": "wp-scripts build --config ../webpack/webpack-blocks.js --blocks-manifest",
+        "start": "wp-scripts start --config ../webpack/webpack-blocks.js --blocks-manifest"
+    }
+}

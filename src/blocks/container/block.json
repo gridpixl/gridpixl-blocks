@@ -1,0 +1,74 @@
+{
+    "$schema": "https://schemas.wp.org/trunk/block.json",
+    "apiVersion": 3,
+    "name": "gridpixl/container",
+    "title": "Container",
+    "category": "gridpixl-blocks",
+    "description": "A flexible wrapper that groups blocks together so you can arrange them in rows, columns or grids.",
+    "keywords": [
+        "container",
+        "group",
+        "section",
+        "wrapper",
+        "row",
+        "column",
+        "gridpixl"
+    ],
+    "supports": {
+        "html": false,
+        "customClassName": false,
+        "customCSS": false,
+        "align": [
+            "wide",
+            "full"
+        ]
+    },
+    "attributes": {
+        "tag": {
+            "type": "string",
+            "enum": [
+                "div",
+                "section",
+                "article",
+                "aside",
+                "header",
+                "footer",
+                "main",
+                "nav"
+            ],
+            "default": "div"
+        },
+        "link": {
+            "type": "object",
+            "default": {
+                "url": "",
+                "isExternal": false,
+                "nofollow": false
+            }
+        }
+    },
+    "example": {
+        "innerBlocks": [
+            {
+                "name": "gridpixl/heading",
+                "attributes": {
+                    "content": "Design once, use everywhere",
+                    "tag": "h3"
+                }
+            },
+            {
+                "name": "gridpixl/text",
+                "attributes": {
+                    "content": "Group any blocks together and arrange them in rows, columns or grids."
+                }
+            }
+        ]
+    },
+    "textdomain": "gridpixl-blocks",
+    "editorScript": "file:./index.js",
+    "render": "file:./render.php",
+    "editorStyle": [
+        "gridpixl-blocks-shared",
+        "gridpixl-blocks-frontend"
+    ]
+}

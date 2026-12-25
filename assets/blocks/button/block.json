@@ -1,0 +1,231 @@
+{
+    "$schema": "https://schemas.wp.org/trunk/block.json",
+    "apiVersion": 3,
+    "name": "gridpixl/button",
+    "title": "Button",
+    "category": "gridpixl-blocks",
+    "description": "A call-to-action button that links to any page, with an optional icon.",
+    "keywords": [
+        "button",
+        "link",
+        "cta",
+        "gridpixl"
+    ],
+    "supports": {
+        "html": false,
+        "customClassName": false,
+        "customCSS": false,
+        "gridpixlOwnsChildren": true
+    },
+    "attributes": {
+        "uniqueId": {
+            "type": "string",
+            "default": ""
+        },
+        "preset": {
+            "type": "string",
+            "default": ""
+        },
+        "htmlAttributes": {
+            "type": "array",
+            "default": [],
+            "items": {
+                "type": "object"
+            }
+        },
+        "display": {
+            "type": "object",
+            "default": {}
+        },
+        "flexDirection": {
+            "type": "object",
+            "default": {}
+        },
+        "justifyContent": {
+            "type": "object",
+            "default": {}
+        },
+        "alignItems": {
+            "type": "object",
+            "default": {}
+        },
+        "flexWrap": {
+            "type": "object",
+            "default": {}
+        },
+        "gridColumns": {
+            "type": "object",
+            "default": {}
+        },
+        "justifyItems": {
+            "type": "object",
+            "default": {}
+        },
+        "columnGap": {
+            "type": "object",
+            "default": {}
+        },
+        "rowGap": {
+            "type": "object",
+            "default": {}
+        },
+        "margin": {
+            "type": "object",
+            "default": {}
+        },
+        "padding": {
+            "type": "object",
+            "default": {}
+        },
+        "width": {
+            "type": "object",
+            "default": {}
+        },
+        "height": {
+            "type": "object",
+            "default": {}
+        },
+        "minWidth": {
+            "type": "object",
+            "default": {}
+        },
+        "maxWidth": {
+            "type": "object",
+            "default": {}
+        },
+        "minHeight": {
+            "type": "object",
+            "default": {}
+        },
+        "maxHeight": {
+            "type": "object",
+            "default": {}
+        },
+        "aspectRatio": {
+            "type": "object",
+            "default": {}
+        },
+        "objectFit": {
+            "type": "object",
+            "default": {}
+        },
+        "objectPosition": {
+            "type": "object",
+            "default": {}
+        },
+        "overflow": {
+            "type": "object",
+            "default": {}
+        },
+        "position": {
+            "type": "string",
+            "default": ""
+        },
+        "offset": {
+            "type": "object",
+            "default": {}
+        },
+        "zIndex": {
+            "type": "object",
+            "default": {}
+        },
+        "anchorOffset": {
+            "type": "object",
+            "default": {}
+        },
+        "typography": {
+            "type": "object",
+            "default": {}
+        },
+        "color": {
+            "type": "string",
+            "default": ""
+        },
+        "textAlign": {
+            "type": "object",
+            "default": {}
+        },
+        "background": {
+            "type": "object",
+            "default": {}
+        },
+        "border": {
+            "type": "object",
+            "default": {}
+        },
+        "opacity": {
+            "type": "object",
+            "default": {}
+        },
+        "boxShadow": {
+            "type": "object",
+            "default": {}
+        },
+        "filter": {
+            "type": "object",
+            "default": {}
+        },
+        "backdropFilter": {
+            "type": "object",
+            "default": {}
+        },
+        "transition": {
+            "type": "array",
+            "default": [],
+            "items": {
+                "type": "object"
+            }
+        },
+        "hover": {
+            "type": "object",
+            "default": {}
+        },
+        "hoverChildren": {
+            "type": "boolean",
+            "default": true
+        },
+        "link": {
+            "type": "object",
+            "default": {
+                "url": "",
+                "isExternal": false,
+                "nofollow": false
+            }
+        }
+    },
+    "allowedBlocks": [
+        "gridpixl/text",
+        "gridpixl/icon"
+    ],
+    "providesContext": {
+        "gridpixl/button": "uniqueId"
+    },
+    "example": {
+        "innerBlocks": [
+            {
+                "name": "gridpixl/text",
+                "attributes": {
+                    "content": "Get started",
+                    "tag": "span"
+                }
+            },
+            {
+                "name": "gridpixl/icon",
+                "attributes": {
+                    "icon": {
+                        "library": "fa",
+                        "name": "FaArrowRight",
+                        "svg": "<svg stroke=\"currentColor\" fill=\"currentColor\" stroke-width=\"0\" viewBox=\"0 0 448 512\" height=\"1em\" width=\"1em\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M438.6 278.6c12.5-12.5 12.5-32.8 0-45.3l-160-160c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L338.8 224 32 224c-17.7 0-32 14.3-32 32s14.3 32 32 32l306.7 0L233.4 393.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0l160-160z\"></path></svg>"
+                    }
+                }
+            }
+        ]
+    },
+    "textdomain": "gridpixl-blocks",
+    "editorScript": "file:./index.js",
+    "render": "file:./render.php",
+    "editorStyle": [
+        "gridpixl-blocks-shared",
+        "gridpixl-blocks-frontend"
+    ]
+}

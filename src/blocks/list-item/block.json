@@ -1,0 +1,54 @@
+{
+    "$schema": "https://schemas.wp.org/trunk/block.json",
+    "apiVersion": 3,
+    "name": "gridpixl/list-item",
+    "title": "List Item",
+    "category": "gridpixl-blocks",
+    "description": "One item of a list, with an icon and text.",
+    "keywords": [
+        "list item",
+        "li",
+        "bullet",
+        "gridpixl"
+    ],
+    "parent": [
+        "gridpixl/list"
+    ],
+    "supports": {
+        "html": false,
+        "customClassName": false,
+        "customCSS": false
+    },
+    "attributes": {},
+    "allowedBlocks": [
+        "gridpixl/icon",
+        "gridpixl/text"
+    ],
+    "usesContext": [
+        "gridpixl/list"
+    ],
+    "providesContext": {
+        "gridpixl/list-item": "uniqueId"
+    },
+    "example": {
+        "innerBlocks": [
+            {
+                "name": "gridpixl/icon"
+            },
+            {
+                "name": "gridpixl/text",
+                "attributes": {
+                    "content": "Reusable presets",
+                    "tag": "span"
+                }
+            }
+        ]
+    },
+    "textdomain": "gridpixl-blocks",
+    "editorScript": "file:./index.js",
+    "render": "file:./render.php",
+    "editorStyle": [
+        "gridpixl-blocks-shared",
+        "gridpixl-blocks-frontend"
+    ]
+}

@@ -1,0 +1,105 @@
+{
+    "$schema": "https://schemas.wp.org/trunk/block.json",
+    "apiVersion": 3,
+    "name": "gridpixl/list",
+    "title": "List",
+    "category": "gridpixl-blocks",
+    "description": "A list of items, each with an icon and text.",
+    "keywords": [
+        "list",
+        "bullets",
+        "items",
+        "ul",
+        "gridpixl"
+    ],
+    "supports": {
+        "html": false,
+        "customClassName": false,
+        "customCSS": false,
+        "gridpixlOwnsChildren": true
+    },
+    "attributes": {},
+    "allowedBlocks": [
+        "gridpixl/list-item"
+    ],
+    "providesContext": {
+        "gridpixl/list": "uniqueId"
+    },
+    "example": {
+        "innerBlocks": [
+            {
+                "name": "gridpixl/list-item",
+                "innerBlocks": [
+                    {
+                        "name": "gridpixl/icon",
+                        "attributes": {
+                            "icon": {
+                                "library": "fa",
+                                "name": "FaCheck",
+                                "svg": "<svg stroke=\"currentColor\" fill=\"currentColor\" stroke-width=\"0\" viewBox=\"0 0 448 512\" height=\"1em\" width=\"1em\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M438.6 105.4c12.5 12.5 12.5 32.8 0 45.3l-256 256c-12.5 12.5-32.8 12.5-45.3 0l-128-128c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0L160 338.7 393.4 105.4c12.5-12.5 32.8-12.5 45.3 0z\"></path></svg>"
+                            }
+                        }
+                    },
+                    {
+                        "name": "gridpixl/text",
+                        "attributes": {
+                            "content": "Global colors and fonts",
+                            "tag": "span"
+                        }
+                    }
+                ]
+            },
+            {
+                "name": "gridpixl/list-item",
+                "innerBlocks": [
+                    {
+                        "name": "gridpixl/icon",
+                        "attributes": {
+                            "icon": {
+                                "library": "fa",
+                                "name": "FaCheck",
+                                "svg": "<svg stroke=\"currentColor\" fill=\"currentColor\" stroke-width=\"0\" viewBox=\"0 0 448 512\" height=\"1em\" width=\"1em\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M438.6 105.4c12.5 12.5 12.5 32.8 0 45.3l-256 256c-12.5 12.5-32.8 12.5-45.3 0l-128-128c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0L160 338.7 393.4 105.4c12.5-12.5 32.8-12.5 45.3 0z\"></path></svg>"
+                            }
+                        }
+                    },
+                    {
+                        "name": "gridpixl/text",
+                        "attributes": {
+                            "content": "Reusable presets",
+                            "tag": "span"
+                        }
+                    }
+                ]
+            },
+            {
+                "name": "gridpixl/list-item",
+                "innerBlocks": [
+                    {
+                        "name": "gridpixl/icon",
+                        "attributes": {
+                            "icon": {
+                                "library": "fa",
+                                "name": "FaCheck",
+                                "svg": "<svg stroke=\"currentColor\" fill=\"currentColor\" stroke-width=\"0\" viewBox=\"0 0 448 512\" height=\"1em\" width=\"1em\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M438.6 105.4c12.5 12.5 12.5 32.8 0 45.3l-256 256c-12.5 12.5-32.8 12.5-45.3 0l-128-128c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0L160 338.7 393.4 105.4c12.5-12.5 32.8-12.5 45.3 0z\"></path></svg>"
+                            }
+                        }
+                    },
+                    {
+                        "name": "gridpixl/text",
+                        "attributes": {
+                            "content": "One Style tab for every block",
+                            "tag": "span"
+                        }
+                    }
+                ]
+            }
+        ]
+    },
+    "textdomain": "gridpixl-blocks",
+    "editorScript": "file:./index.js",
+    "render": "file:./render.php",
+    "editorStyle": [
+        "gridpixl-blocks-shared",
+        "gridpixl-blocks-frontend"
+    ]
+}

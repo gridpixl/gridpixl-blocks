@@ -1,0 +1,56 @@
+{
+    "$schema": "https://schemas.wp.org/trunk/block.json",
+    "apiVersion": 3,
+    "name": "gridpixl/image",
+    "title": "Image",
+    "category": "gridpixl-blocks",
+    "description": "An image with responsive sizing, an optional link and full styling control.",
+    "keywords": [
+        "media",
+        "image",
+        "gridpixl"
+    ],
+    "supports": {
+        "html": false,
+        "customClassName": false,
+        "customCSS": false
+    },
+    "attributes": {
+        "image": {
+            "type": "object",
+            "default": {}
+        },
+        "imgLink": {
+            "type": "string",
+            "default": "none",
+            "enum": [
+                "none",
+                "media",
+                "custom"
+            ]
+        },
+        "imgCustomLink": {
+            "type": "object",
+            "default": {
+                "url": "#",
+                "isExternal": false,
+                "nofollow": false
+            }
+        }
+    },
+    "example": {
+        "attributes": {
+            "image": {
+                "url": "data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%22640%22%20height=%22400%22%20viewBox=%220%200%20640%20400%22%3E%3Crect%20width=%22640%22%20height=%22400%22%20fill=%22%23e5e7eb%22/%3E%3Cpath%20d=%22M0%20320l140-110%20110%2080%20130-130%20260%20200v40H0z%22%20fill=%22%23cbd5e1%22/%3E%3Ccircle%20cx=%22470%22%20cy=%22110%22%20r=%2238%22%20fill=%22%23f8fafc%22/%3E%3C/svg%3E",
+                "size": "full"
+            }
+        }
+    },
+    "textdomain": "gridpixl-blocks",
+    "editorScript": "file:./index.js",
+    "render": "file:./render.php",
+    "editorStyle": [
+        "gridpixl-blocks-shared",
+        "gridpixl-blocks-frontend"
+    ]
+}

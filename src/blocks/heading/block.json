@@ -1,0 +1,59 @@
+{
+    "$schema": "https://schemas.wp.org/trunk/block.json",
+    "apiVersion": 3,
+    "name": "gridpixl/heading",
+    "title": "Heading",
+    "category": "gridpixl-blocks",
+    "description": "A title or section heading, from H1 to H6.",
+    "keywords": [
+        "heading",
+        "title",
+        "gridpixl"
+    ],
+    "supports": {
+        "html": false,
+        "customClassName": false,
+        "customCSS": false,
+        "splitting": true
+    },
+    "attributes": {
+        "content": {
+            "type": "string",
+            "default": "",
+            "role": "content"
+        },
+        "tag": {
+            "type": "string",
+            "enum": [
+                "h1",
+                "h2",
+                "h3",
+                "h4",
+                "h5",
+                "h6"
+            ],
+            "default": "h2"
+        },
+        "link": {
+            "type": "object",
+            "default": {
+                "url": "",
+                "isExternal": false,
+                "nofollow": false
+            }
+        }
+    },
+    "example": {
+        "attributes": {
+            "content": "Build pages faster with GridPixl",
+            "tag": "h2"
+        }
+    },
+    "textdomain": "gridpixl-blocks",
+    "editorScript": "file:./index.js",
+    "render": "file:./render.php",
+    "editorStyle": [
+        "gridpixl-blocks-shared",
+        "gridpixl-blocks-frontend"
+    ]
+}

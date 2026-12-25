@@ -1,0 +1,272 @@
+{
+    "$schema": "https://schemas.wp.org/trunk/block.json",
+    "apiVersion": 3,
+    "name": "gridpixl/list",
+    "title": "List",
+    "category": "gridpixl-blocks",
+    "description": "A list of items, each with an icon and text.",
+    "keywords": [
+        "list",
+        "bullets",
+        "items",
+        "ul",
+        "gridpixl"
+    ],
+    "supports": {
+        "html": false,
+        "customClassName": false,
+        "customCSS": false,
+        "gridpixlOwnsChildren": true
+    },
+    "attributes": {
+        "uniqueId": {
+            "type": "string",
+            "default": ""
+        },
+        "preset": {
+            "type": "string",
+            "default": ""
+        },
+        "htmlAttributes": {
+            "type": "array",
+            "default": [],
+            "items": {
+                "type": "object"
+            }
+        },
+        "display": {
+            "type": "object",
+            "default": {}
+        },
+        "flexDirection": {
+            "type": "object",
+            "default": {}
+        },
+        "justifyContent": {
+            "type": "object",
+            "default": {}
+        },
+        "alignItems": {
+            "type": "object",
+            "default": {}
+        },
+        "flexWrap": {
+            "type": "object",
+            "default": {}
+        },
+        "gridColumns": {
+            "type": "object",
+            "default": {}
+        },
+        "justifyItems": {
+            "type": "object",
+            "default": {}
+        },
+        "columnGap": {
+            "type": "object",
+            "default": {}
+        },
+        "rowGap": {
+            "type": "object",
+            "default": {}
+        },
+        "margin": {
+            "type": "object",
+            "default": {}
+        },
+        "padding": {
+            "type": "object",
+            "default": {}
+        },
+        "width": {
+            "type": "object",
+            "default": {}
+        },
+        "height": {
+            "type": "object",
+            "default": {}
+        },
+        "minWidth": {
+            "type": "object",
+            "default": {}
+        },
+        "maxWidth": {
+            "type": "object",
+            "default": {}
+        },
+        "minHeight": {
+            "type": "object",
+            "default": {}
+        },
+        "maxHeight": {
+            "type": "object",
+            "default": {}
+        },
+        "aspectRatio": {
+            "type": "object",
+            "default": {}
+        },
+        "objectFit": {
+            "type": "object",
+            "default": {}
+        },
+        "objectPosition": {
+            "type": "object",
+            "default": {}
+        },
+        "overflow": {
+            "type": "object",
+            "default": {}
+        },
+        "position": {
+            "type": "string",
+            "default": ""
+        },
+        "offset": {
+            "type": "object",
+            "default": {}
+        },
+        "zIndex": {
+            "type": "object",
+            "default": {}
+        },
+        "anchorOffset": {
+            "type": "object",
+            "default": {}
+        },
+        "typography": {
+            "type": "object",
+            "default": {}
+        },
+        "color": {
+            "type": "string",
+            "default": ""
+        },
+        "textAlign": {
+            "type": "object",
+            "default": {}
+        },
+        "background": {
+            "type": "object",
+            "default": {}
+        },
+        "border": {
+            "type": "object",
+            "default": {}
+        },
+        "opacity": {
+            "type": "object",
+            "default": {}
+        },
+        "boxShadow": {
+            "type": "object",
+            "default": {}
+        },
+        "filter": {
+            "type": "object",
+            "default": {}
+        },
+        "backdropFilter": {
+            "type": "object",
+            "default": {}
+        },
+        "transition": {
+            "type": "array",
+            "default": [],
+            "items": {
+                "type": "object"
+            }
+        },
+        "hover": {
+            "type": "object",
+            "default": {}
+        },
+        "hoverChildren": {
+            "type": "boolean",
+            "default": false
+        }
+    },
+    "allowedBlocks": [
+        "gridpixl/list-item"
+    ],
+    "providesContext": {
+        "gridpixl/list": "uniqueId"
+    },
+    "example": {
+        "innerBlocks": [
+            {
+                "name": "gridpixl/list-item",
+                "innerBlocks": [
+                    {
+                        "name": "gridpixl/icon",
+                        "attributes": {
+                            "icon": {
+                                "library": "fa",
+                                "name": "FaCheck",
+                                "svg": "<svg stroke=\"currentColor\" fill=\"currentColor\" stroke-width=\"0\" viewBox=\"0 0 448 512\" height=\"1em\" width=\"1em\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M438.6 105.4c12.5 12.5 12.5 32.8 0 45.3l-256 256c-12.5 12.5-32.8 12.5-45.3 0l-128-128c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0L160 338.7 393.4 105.4c12.5-12.5 32.8-12.5 45.3 0z\"></path></svg>"
+                            }
+                        }
+                    },
+                    {
+                        "name": "gridpixl/text",
+                        "attributes": {
+                            "content": "Global colors and fonts",
+                            "tag": "span"
+                        }
+                    }
+                ]
+            },
+            {
+                "name": "gridpixl/list-item",
+                "innerBlocks": [
+                    {
+                        "name": "gridpixl/icon",
+                        "attributes": {
+                            "icon": {
+                                "library": "fa",
+                                "name": "FaCheck",
+                                "svg": "<svg stroke=\"currentColor\" fill=\"currentColor\" stroke-width=\"0\" viewBox=\"0 0 448 512\" height=\"1em\" width=\"1em\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M438.6 105.4c12.5 12.5 12.5 32.8 0 45.3l-256 256c-12.5 12.5-32.8 12.5-45.3 0l-128-128c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0L160 338.7 393.4 105.4c12.5-12.5 32.8-12.5 45.3 0z\"></path></svg>"
+                            }
+                        }
+                    },
+                    {
+                        "name": "gridpixl/text",
+                        "attributes": {
+                            "content": "Reusable presets",
+                            "tag": "span"
+                        }
+                    }
+                ]
+            },
+            {
+                "name": "gridpixl/list-item",
+                "innerBlocks": [
+                    {
+                        "name": "gridpixl/icon",
+                        "attributes": {
+                            "icon": {
+                                "library": "fa",
+                                "name": "FaCheck",
+                                "svg": "<svg stroke=\"currentColor\" fill=\"currentColor\" stroke-width=\"0\" viewBox=\"0 0 448 512\" height=\"1em\" width=\"1em\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M438.6 105.4c12.5 12.5 12.5 32.8 0 45.3l-256 256c-12.5 12.5-32.8 12.5-45.3 0l-128-128c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0L160 338.7 393.4 105.4c12.5-12.5 32.8-12.5 45.3 0z\"></path></svg>"
+                            }
+                        }
+                    },
+                    {
+                        "name": "gridpixl/text",
+                        "attributes": {
+                            "content": "One Style tab for every block",
+                            "tag": "span"
+                        }
+                    }
+                ]
+            }
+        ]
+    },
+    "textdomain": "gridpixl-blocks",
+    "editorScript": "file:./index.js",
+    "render": "file:./render.php",
+    "editorStyle": [
+        "gridpixl-blocks-shared",
+        "gridpixl-blocks-frontend"
+    ]
+}
