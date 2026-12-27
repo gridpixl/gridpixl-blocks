@@ -53,6 +53,7 @@ class Compiler {
 			glob( __DIR__ . '/*.php' ) ?: [],
 			glob( __DIR__ . '/*/*.php' ) ?: [],
 			glob( GRIDPIXL_BLOCKS_ASSETS_PATH . 'blocks/*/index.css' ) ?: [],
+			[ GRIDPIXL_BLOCKS_ASSETS_PATH . 'css/global.min.css' ],
 		);
 
 		$stamp = '';

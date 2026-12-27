@@ -36,26 +36,12 @@ final class PostStyles {
 	 * Hooks compiling on save and loading on the front end.
 	 */
 	public function init(): void {
-		add_action( 'init', [ $this, 'register_frontend_style' ] );
-
 		add_action( 'save_post', [ $this, 'compile_on_save' ], 20, 2 );
 		add_action( 'after_delete_post', [ $this, 'delete_post_css' ], 10, 1 );
 
 		add_action( 'wp_enqueue_scripts', [ $this, 'enqueue_page_sources' ] );
 		add_filter( 'render_block_data', [ $this, 'enqueue_rendered_source' ] );
 		add_filter( 'the_content', [ $this, 'enqueue_current_post' ], 1 );
-	}
-
-	/**
-	 * Registers the base front-end stylesheet; block editor styles and source files depend on it.
-	 */
-	public function register_frontend_style(): void {
-		wp_register_style(
-			'gridpixl-blocks-frontend',
-			GRIDPIXL_BLOCKS_ASSETS . 'css/frontend.min.css',
-			[],
-			GRIDPIXL_BLOCKS_VERSION,
-		);
 	}
 
 	/**
@@ -320,15 +306,13 @@ final class PostStyles {
 	}
 
 	/**
-	 * Enqueues the base stylesheet, the preset data and, when it exists, a source's CSS file.
+	 * Enqueues the shared stylesheet (base styles, global variables, presets) and, when it exists, a source's CSS file.
 	 * Enqueued after <head> was printed, WordPress prints it in the footer.
 	 *
 	 * @param int|string $source Post ID or source key.
 	 */
 	private function enqueue_file( int|string $source ): void {
-		wp_enqueue_style( 'gridpixl-blocks-frontend' );
-
-		// The preset data sits between the base styles and every source file.
+		// The shared stylesheet always loads first.
 		$base = PresetManager::handle();
 
 		if ( '' !== $base ) {
@@ -342,7 +326,7 @@ final class PostStyles {
 		wp_enqueue_style(
 			'gridpixl-blocks-' . ( is_int( $source ) ? 'post-' . $source : $source ),
 			PostAssetsStorage::url( $source, 'css' ),
-			[ '' !== $base ? $base : 'gridpixl-blocks-frontend' ],
+			[],
 			(string) PostAssetsStorage::mtime( $source, 'css' ),
 		);
 	}

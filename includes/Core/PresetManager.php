@@ -14,8 +14,8 @@ defined( 'ABSPATH' ) || exit;
 
 /**
  * Stores the preset data, which is the default Style tab values of each block type plus named presets, and compiles it
- * with the global color and font variables to one CSS file. The file loads after the base stylesheet with zero-specificity rules, so a block's own Style tab
- * values win.
+ * with the global color and font variables and the shared base stylesheet to one CSS file. The file loads before every
+ * block's own CSS with zero-specificity rules, so a block's own Style tab values win.
  */
 final class PresetManager {
 
@@ -31,7 +31,7 @@ final class PresetManager {
 	 */
 	public const OPTION = 'gridpixl_preset_data';
 
-	/** Source key of the generated stylesheet (presets.css in the uploads folder). */
+	/** Source key of the generated stylesheet (presets.min.css in the uploads folder): base styles, global variables and presets. */
 	public const SOURCE = 'presets';
 
 	/** Style handle of the generated stylesheet. */
@@ -77,14 +77,9 @@ final class PresetManager {
 	}
 
 	/**
-	 * Registers the stylesheet when the preset data has CSS, building it first when missing or outdated.
-	 * It depends on the base stylesheet, so it always prints after it.
+	 * Registers the stylesheet, building it first when missing or outdated.
 	 */
 	public function register_style(): void {
-		if ( empty( self::get() ) && '' === GlobalStyles::css() ) {
-			return;
-		}
-
 		if ( get_option( self::VERSION_OPTION, '' ) !== Compiler::version() || ! PostAssetsStorage::exists( self::SOURCE, 'css' ) ) {
 			$this->build_css();
 		}
@@ -96,7 +91,7 @@ final class PresetManager {
 		wp_register_style(
 			self::HANDLE,
 			PostAssetsStorage::url( self::SOURCE, 'css' ),
-			[ 'gridpixl-blocks-frontend' ],
+			[],
 			(string) PostAssetsStorage::mtime( self::SOURCE, 'css' ),
 		);
 	}
@@ -120,7 +115,7 @@ final class PresetManager {
 	}
 
 	/**
-	 * Returns the style handle to depend on, or '' when the preset data has no CSS.
+	 * Returns the style handle to depend on, or '' when the stylesheet could not be built.
 	 *
 	 * @return string Registered style handle, or ''.
 	 */
@@ -308,11 +303,11 @@ final class PresetManager {
 	}
 
 	/**
-	 * Compiles the preset data to its CSS file, or deletes the file when there is no CSS.
+	 * Compiles the base styles, global variables and preset data to the CSS file, or deletes the file when there is no CSS.
 	 */
 	public function build_css(): void {
 		$preset_data = self::get();
-		$css = GlobalStyles::css() . ( empty( $preset_data ) ? '' : PresetCompiler::compile( $preset_data ) );
+		$css = self::base_css() . GlobalStyles::css() . ( empty( $preset_data ) ? '' : PresetCompiler::compile( $preset_data ) );
 
 		if ( '' === trim( $css ) ) {
 			PostAssetsStorage::delete( self::SOURCE, 'css' );
@@ -321,5 +316,16 @@ final class PresetManager {
 		}
 
 		update_option( self::VERSION_OPTION, Compiler::version() );
+	}
+
+	/**
+	 * Reads the shared base stylesheet shipped with the plugin.
+	 *
+	 * @return string CSS, or '' when the file is missing.
+	 */
+	private static function base_css(): string {
+		$file = GRIDPIXL_BLOCKS_ASSETS_PATH . 'css/global.min.css';
+
+		return file_exists( $file ) ? (string) file_get_contents( $file ) : ''; // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- Local plugin file.
 	}
 }

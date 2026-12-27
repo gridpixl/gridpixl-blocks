@@ -2,7 +2,7 @@
 /**
  * Plugin Name: GridPixl Blocks
  * Description: Lightweight Gutenberg blocks library to create WordPress sites in the Gutenberg Block Editor
- * Version:     1.0.0
+ * Version:     1.0.1
  * Author:      GridPixl
  * License:     GPL v2 or later
  * License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -14,7 +14,7 @@
 defined( 'ABSPATH' ) || exit;
 
 // Define plugin constants
-define( 'GRIDPIXL_BLOCKS_VERSION', '1.0.0' ); // Keep in sync with the Version header.
+define( 'GRIDPIXL_BLOCKS_VERSION', '1.0.1' ); // Keep in sync with the Version header.
 define( 'GRIDPIXL_BLOCKS_FILE', __FILE__ );
 define( 'GRIDPIXL_BLOCKS_PATH', plugin_dir_path( GRIDPIXL_BLOCKS_FILE ) );
 define( 'GRIDPIXL_BLOCKS_URL', plugin_dir_url( GRIDPIXL_BLOCKS_FILE ) );

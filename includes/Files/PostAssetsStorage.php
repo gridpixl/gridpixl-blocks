@@ -123,10 +123,12 @@ class PostAssetsStorage {
 	 *
 	 * @param int|string $source Post ID, or a source key such as template-ab12cd.
 	 * @param string $type    File type.
-	 * @return string File name, e.g. post-12.css or template-ab12cd.css.
+	 * @return string File name, e.g. post-12.min.css or template-ab12cd.min.css; other types keep a plain extension.
 	 */
 	public static function filename( int|string $source, string $type ): string {
-		return ( is_int( $source ) ? 'post-' . $source : $source ) . '.' . $type;
+		$extension = 'css' === $type ? 'min.css' : $type;
+
+		return ( is_int( $source ) ? 'post-' . $source : $source ) . '.' . $extension;
 	}
 
 	/**

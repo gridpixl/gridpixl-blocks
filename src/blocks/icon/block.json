@@ -50,6 +50,6 @@
     "render": "file:./render.php",
     "editorStyle": [
         "gridpixl-blocks-shared",
-        "gridpixl-blocks-frontend"
+        "file:./index.css"
     ]
 }

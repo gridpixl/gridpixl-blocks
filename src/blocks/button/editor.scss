@@ -1,0 +1,30 @@
+// Button block (an <a> when linked, else a <button>, holding Text and Icon blocks): base look only,
+// wrapped in :where() so every Style tab setting wins.
+:where(.wp-block-gridpixl-button) {
+    margin: 0;
+    border: 0;
+    font-family: inherit;
+    appearance: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 16px 25px;
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1.2;
+    text-decoration: none;
+    cursor: pointer;
+    color: var(--gridpixl-primary-fg-color);
+    background-color: var(--gridpixl-primary-color);
+}
+
+:where(.wp-block-gridpixl-button:hover) {
+    color: var(--gridpixl-secondary-fg-color);
+    background-color: var(--gridpixl-secondary-color);
+}
+
+// Inner blocks: no paragraph margins, and an icon sized to the text.
+:where(.wp-block-gridpixl-button) > :where(*) {
+    margin: 0;
+}

@@ -1,0 +1,8 @@
+// Image block (the <img> itself): base styles only,
+// wrapped in :where() so every Style tab setting wins.
+:where(img.wp-block-gridpixl-image) {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    object-fit: cover;
+}

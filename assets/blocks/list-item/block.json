@@ -215,7 +215,6 @@
     "editorScript": "file:./index.js",
     "render": "file:./render.php",
     "editorStyle": [
-        "gridpixl-blocks-shared",
-        "gridpixl-blocks-frontend"
+        "gridpixl-blocks-shared"
     ]
 }

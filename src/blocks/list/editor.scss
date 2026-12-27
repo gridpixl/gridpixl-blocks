@@ -1,0 +1,30 @@
+// List block (a <ul> of List Item blocks, each an <li> holding an Icon and a Text block): base look only,
+// wrapped in :where() so every Style tab setting wins.
+:where(.wp-block-gridpixl-list) {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+:where(.wp-block-gridpixl-list-item) {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+// Inner blocks: no paragraph margins, and an icon sized to the text.
+:where(.wp-block-gridpixl-list-item) > :where(*) {
+    margin: 0;
+}
+
+:where(.wp-block-gridpixl-list-item .wp-block-gridpixl-icon) {
+    flex-shrink: 0;
+    width: 1em;
+    height: 1em;
+}

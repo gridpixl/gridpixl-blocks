@@ -1,0 +1,13 @@
+// Icon block (a <div> filled by its <svg>): base size only,
+// wrapped in :where() so every Style tab setting wins.
+:where(.wp-block-gridpixl-icon) {
+    display: flex;
+    width: 48px;
+    height: 48px;
+    line-height: 0;
+}
+
+:where(.wp-block-gridpixl-button .wp-block-gridpixl-icon) {
+    width: 1em;
+    height: 1em;
+}

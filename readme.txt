@@ -4,7 +4,7 @@ Tags: blocks, gutenberg, block editor, page builder, block patterns
 Requires at least: 7.0
 Tested up to: 7.2
 Requires PHP: 8.2
-Stable tag: 1.0.0
+Stable tag: 1.0.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -127,6 +127,10 @@ The source code is available at [https://github.com/gridpixl/gridpixl-blocks](ht
 * [Inter](https://github.com/rsms/inter) font, Copyright 2016 The Inter Project Authors (SIL Open Font License 1.1). It is stored in assets/fonts/ with its license.
 
 == Changelog ==
+
+= 1.0.1 =
+* Improved: the front end loads fewer stylesheet.
+* Improved: generated stylesheets are minified and use the .min.css file extension.
 
 = 1.0.0 =
 * Initial release.

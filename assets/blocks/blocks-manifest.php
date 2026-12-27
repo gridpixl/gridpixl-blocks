@@ -299,7 +299,7 @@ return array(
 		'render' => 'file:./render.php',
 		'editorStyle' => array(
 			'gridpixl-blocks-shared',
-			'gridpixl-blocks-frontend'
+			'file:./index.css'
 		)
 	),
 	'container' => array(
@@ -608,8 +608,7 @@ return array(
 		'editorScript' => 'file:./index.js',
 		'render' => 'file:./render.php',
 		'editorStyle' => array(
-			'gridpixl-blocks-shared',
-			'gridpixl-blocks-frontend'
+			'gridpixl-blocks-shared'
 		)
 	),
 	'heading' => array(
@@ -903,8 +902,7 @@ return array(
 		'editorScript' => 'file:./index.js',
 		'render' => 'file:./render.php',
 		'editorStyle' => array(
-			'gridpixl-blocks-shared',
-			'gridpixl-blocks-frontend'
+			'gridpixl-blocks-shared'
 		)
 	),
 	'icon' => array(
@@ -1195,7 +1193,7 @@ return array(
 		'render' => 'file:./render.php',
 		'editorStyle' => array(
 			'gridpixl-blocks-shared',
-			'gridpixl-blocks-frontend'
+			'file:./index.css'
 		)
 	),
 	'image' => array(
@@ -1489,7 +1487,7 @@ return array(
 		'render' => 'file:./render.php',
 		'editorStyle' => array(
 			'gridpixl-blocks-shared',
-			'gridpixl-blocks-frontend'
+			'file:./index.css'
 		)
 	),
 	'list' => array(
@@ -1831,7 +1829,7 @@ return array(
 		'render' => 'file:./render.php',
 		'editorStyle' => array(
 			'gridpixl-blocks-shared',
-			'gridpixl-blocks-frontend'
+			'file:./index.css'
 		)
 	),
 	'list-item' => array(
@@ -2121,8 +2119,7 @@ return array(
 		'editorScript' => 'file:./index.js',
 		'render' => 'file:./render.php',
 		'editorStyle' => array(
-			'gridpixl-blocks-shared',
-			'gridpixl-blocks-frontend'
+			'gridpixl-blocks-shared'
 		)
 	),
 	'text' => array(
@@ -2417,8 +2414,7 @@ return array(
 		'editorScript' => 'file:./index.js',
 		'render' => 'file:./render.php',
 		'editorStyle' => array(
-			'gridpixl-blocks-shared',
-			'gridpixl-blocks-frontend'
+			'gridpixl-blocks-shared'
 		)
 	)
 );
