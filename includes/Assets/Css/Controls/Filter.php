@@ -2,7 +2,7 @@
 
 namespace GridPixl\Blocks\Assets\Css\Controls;
 
-use GridPixl\Blocks\Assets\Css\Support\AbstractControl;
+defined( 'ABSPATH' ) || exit;
 
 /**
  * Generates a CSS `filter` declaration from a list of filters applied in order.

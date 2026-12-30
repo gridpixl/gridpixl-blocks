@@ -2,7 +2,7 @@
 
 namespace GridPixl\Blocks\Assets\Css\Controls;
 
-use GridPixl\Blocks\Assets\Css\Support\AbstractControl;
+defined( 'ABSPATH' ) || exit;
 
 /**
  * Generates a four-side shorthand (e.g. padding, margin, border-width) from per-side lengths.

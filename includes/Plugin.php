@@ -2,30 +2,30 @@
 
 namespace GridPixl\Blocks;
 
-
 use GridPixl\Blocks\Admin\Dashboard;
-use GridPixl\Blocks\Core\AssetsManager;
+use GridPixl\Blocks\Contracts\HasHooks;
 use GridPixl\Blocks\Core\BlockManager;
 use GridPixl\Blocks\Core\GlobalStyles;
+use GridPixl\Blocks\Core\PostAssets;
 use GridPixl\Blocks\Core\PresetManager;
-use GridPixl\Blocks\Core\PostStyles;
 use GridPixl\Blocks\Core\SvgUploads;
+use GridPixl\Blocks\Core\Upgrader;
+use GridPixl\Blocks\Files\PostAssetsStorage;
+use GridPixl\Blocks\Patterns\LocalPatternSource;
 use GridPixl\Blocks\Patterns\Patterns;
-use GridPixl\Blocks\Traits\Singleton;
 
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Plugin bootstrap: checks requirements, boots the core services and handles activation.
+ * Plugin bootstrap: checks requirements, creates the services with their dependencies and handles activation.
+ * No other class creates a service or looks one up.
  */
-final class Plugin {
-
-	use Singleton;
+final class Plugin implements HasHooks {
 
 	/**
 	 * Hooks the bootstrap and the activation/deactivation callbacks.
 	 */
-	public function init(): void {
+	public function register_hooks(): void {
 		add_action( 'plugins_loaded', [ $this, 'bootstrap' ] );
 
 		register_activation_hook( GRIDPIXL_BLOCKS_FILE, [ $this, 'activate' ] );
@@ -42,19 +42,40 @@ final class Plugin {
 			return;
 		}
 
-		BlockManager::instance();
-		AssetsManager::instance();
-		PostStyles::instance();
-		GlobalStyles::instance();
-		PresetManager::instance();
-		SvgUploads::instance();
-		Patterns::instance();
-
-		if ( is_admin() ) {
-			Dashboard::instance();
+		foreach ( $this->create_services() as $service ) {
+			$service->register_hooks();
 		}
 
 		do_action( 'gridpixl_blocks_loaded' );
+	}
+
+	/**
+	 * Creates every service once and passes each the services it depends on.
+	 *
+	 * @return HasHooks[] Services, in the order their hooks are added.
+	 */
+	private function create_services(): array {
+		$storage       = new PostAssetsStorage();
+		$global_styles = new GlobalStyles();
+		$presets       = new PresetManager( $storage, $global_styles );
+		$blocks        = new BlockManager( $presets, $global_styles );
+		$post_assets   = new PostAssets( $storage, $presets );
+
+		$services = [
+			new Upgrader( $post_assets ),
+			$blocks,
+			$post_assets,
+			$global_styles,
+			$presets,
+			new SvgUploads(),
+			new Patterns( new LocalPatternSource() ),
+		];
+
+		if ( is_admin() ) {
+			$services[] = new Dashboard( $blocks, $presets, $global_styles );
+		}
+
+		return $services;
 	}
 
 	/**
@@ -86,7 +107,7 @@ final class Plugin {
 	}
 
 	/**
-	 * Activation callback: stops on an unsupported PHP version, otherwise stores activation data.
+	 * Activation callback: stops on an unsupported PHP version, otherwise fires the `gridpixl_blocks_activated` action.
 	 */
 	public function activate(): void {
 		if ( ! $this->is_php_compatible() ) {
@@ -102,8 +123,6 @@ final class Plugin {
 			);
 		}
 
-		$this->store_activation_data();
-
 		do_action( 'gridpixl_blocks_activated' );
 	}
 
@@ -112,17 +131,5 @@ final class Plugin {
 	 */
 	public function deactivate(): void {
 		do_action( 'gridpixl_blocks_deactivated' );
-	}
-
-	/**
-	 * Saves the first activation time and the current version to the plugin option.
-	 */
-	public function store_activation_data(): void {
-		$data = get_option( 'gridpixl_blocks_data', [] );
-
-		$data[ 'activated_at' ] = $data[ 'activated_at' ] ?? time();
-		$data[ 'version' ]      = GRIDPIXL_BLOCKS_VERSION;
-
-		update_option( 'gridpixl_blocks_data', $data );
 	}
 }

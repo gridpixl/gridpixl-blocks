@@ -2,24 +2,21 @@
 
 namespace GridPixl\Blocks\Core;
 
-use GridPixl\Blocks\Admin\Dashboard;
-use GridPixl\Blocks\Assets\Css\Compiler;
-use GridPixl\Blocks\Assets\Css\PresetCompiler;
+use GridPixl\Blocks\Admin\AdminPage;
 use GridPixl\Blocks\Assets\Css\StyleSchema;
+use GridPixl\Blocks\Assets\PresetCompiler;
+use GridPixl\Blocks\Contracts\HasHooks;
 use GridPixl\Blocks\Files\PostAssetsStorage;
-use GridPixl\Blocks\Traits\Singleton;
 use WP_Block_Type_Registry;
 
 defined( 'ABSPATH' ) || exit;
 
 /**
  * Stores the preset data, which is the default Style tab values of each block type plus named presets, and compiles it
- * with the global color and font variables and the shared base stylesheet to one CSS file. The file loads before every
- * block's own CSS with zero-specificity rules, so a block's own Style tab values win.
+ * with the global color and font variables and the shared base stylesheet, which has the default styles of every block, to one CSS file. Its rules weigh one class
+ * and the file loads before every block's own CSS, so a block's own Style tab values win.
  */
-final class PresetManager {
-
-	use Singleton;
+final class PresetManager implements HasHooks {
 
 	/** Most presets one block type can have. */
 	private const MAX_PRESETS = 30;
@@ -31,19 +28,33 @@ final class PresetManager {
 	 */
 	public const OPTION = 'gridpixl_preset_data';
 
-	/** Source key of the generated stylesheet (presets.min.css in the uploads folder): base styles, global variables and presets. */
-	public const SOURCE = 'presets';
+	/** Source key of the generated stylesheet (global.min.css in the uploads folder): base styles, global variables and presets. */
+	public const SOURCE = 'global';
 
 	/** Style handle of the generated stylesheet. */
-	public const HANDLE = 'gridpixl-blocks-presets';
+	public const HANDLE = 'gridpixl-blocks-global';
 
-	/** Option holding the CSS version the stylesheet was built with. */
-	private const VERSION_OPTION = 'gridpixl_preset_data_version';
+	/** Style handle of the base stylesheet alone. */
+	private const BASE_HANDLE = 'gridpixl-blocks-base';
+
+	/** Base stylesheet shipped with the plugin: shared rules and the default styles of every block. */
+	private const BASE_FILE = 'css/base.min.css';
+
+	/**
+	 * Creates the preset manager.
+	 *
+	 * @param PostAssetsStorage $storage       Generated files.
+	 * @param GlobalStyles      $global_styles Global colors and fonts, compiled into the same file.
+	 */
+	public function __construct(
+		private readonly PostAssetsStorage $storage,
+		private readonly GlobalStyles $global_styles,
+	) {}
 
 	/**
 	 * Registers the setting and the stylesheet, and rebuilds the stylesheet when the preset data changes.
 	 */
-	public function init(): void {
+	public function register_hooks(): void {
 		add_action( 'init', [ $this, 'register_setting' ] );
 		add_action( 'init', [ $this, 'register_style' ], 20 );
 		add_action( 'enqueue_block_assets', [ $this, 'enqueue_in_editors' ] );
@@ -77,41 +88,46 @@ final class PresetManager {
 	}
 
 	/**
-	 * Registers the stylesheet, building it first when missing or outdated.
+	 * Registers the stylesheet, building it first when missing.
 	 */
 	public function register_style(): void {
-		if ( get_option( self::VERSION_OPTION, '' ) !== Compiler::version() || ! PostAssetsStorage::exists( self::SOURCE, 'css' ) ) {
+		if ( ! $this->storage->exists( self::SOURCE, 'css' ) ) {
 			$this->build_css();
 		}
 
-		if ( ! PostAssetsStorage::exists( self::SOURCE, 'css' ) ) {
+		if ( ! $this->storage->exists( self::SOURCE, 'css' ) ) {
 			return;
 		}
 
 		wp_register_style(
 			self::HANDLE,
-			PostAssetsStorage::url( self::SOURCE, 'css' ),
+			$this->storage->url( self::SOURCE, 'css' ),
 			[],
-			(string) PostAssetsStorage::mtime( self::SOURCE, 'css' ),
+			(string) $this->storage->mtime( self::SOURCE, 'css' ),
 		);
 	}
 
 	/**
-	 * Loads the stylesheet in the block editors, except on the GridPixl admin page, where the Design screens preview their own values.
-	 * On the front end PostStyles loads it only on pages that use plugin blocks.
+	 * Loads the stylesheet in the block editors. The GridPixl admin page gets the base styles only, because the Design screens
+	 * preview their own, unsaved values.
+	 * On the front end PostAssets loads it only on pages that use plugin blocks.
 	 */
 	public function enqueue_in_editors(): void {
-		if ( ! is_admin() || ! wp_style_is( self::HANDLE, 'registered' ) ) {
+		if ( ! is_admin() ) {
 			return;
 		}
 
 		$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
 
-		if ( $screen && Dashboard::instance()->hook_suffix() === $screen->id ) {
+		if ( $screen && AdminPage::SCREEN_ID === $screen->id ) {
+			wp_enqueue_style( self::BASE_HANDLE, GRIDPIXL_BLOCKS_ASSETS . self::BASE_FILE, [], GRIDPIXL_BLOCKS_VERSION );
+
 			return;
 		}
 
-		wp_enqueue_style( self::HANDLE );
+		if ( '' !== $this->handle() ) {
+			wp_enqueue_style( self::HANDLE );
+		}
 	}
 
 	/**
@@ -119,7 +135,7 @@ final class PresetManager {
 	 *
 	 * @return string Registered style handle, or ''.
 	 */
-	public static function handle(): string {
+	public function handle(): string {
 		return wp_style_is( self::HANDLE, 'registered' ) ? self::HANDLE : '';
 	}
 
@@ -128,7 +144,7 @@ final class PresetManager {
 	 *
 	 * @return array Style values keyed by block slug.
 	 */
-	public static function get(): array {
+	public function get(): array {
 		$value = get_option( self::OPTION, [] );
 
 		return is_array( $value ) ? $value : [];
@@ -139,10 +155,10 @@ final class PresetManager {
 	 *
 	 * @return object Lists of [ 'id' => …, 'name' => … ] keyed by block slug; block types without presets are left out.
 	 */
-	public static function preset_options(): object {
+	public function preset_options(): object {
 		$options = [];
 
-		foreach ( self::get() as $slug => $entry ) {
+		foreach ( $this->get() as $slug => $entry ) {
 			foreach ( (array) ( $entry[ 'presets' ] ?? [] ) as $preset ) {
 				if ( is_array( $preset ) && isset( $preset[ 'id' ], $preset[ 'name' ] ) ) {
 					$options[ $slug ][] = [
@@ -223,8 +239,8 @@ final class PresetManager {
 	/**
 	 * Keeps the style values of child blocks, such as the Text and Icon inside a Button.
 	 *
-	 * @param mixed $children Submitted values keyed by child block slug.
-	 * @return array Allowed style values keyed by the slug of a registered plugin block; empty ones are dropped.
+	 * @param mixed $children Submitted values keyed by child block slug, or by slug and part (`{slug}.{part}`).
+	 * @return array Allowed style values of registered plugin blocks, with the same keys; empty ones are dropped.
 	 */
 	private function sanitize_children( $children ): array {
 		if ( ! is_array( $children ) ) {
@@ -233,17 +249,18 @@ final class PresetManager {
 
 		$clean = [];
 
-		foreach ( $children as $slug => $values ) {
-			$slug = (string) $slug;
+		foreach ( $children as $key => $values ) {
+			$key  = (string) $key;
+			$slug = PresetCompiler::child_slug( $key );
 
-			if ( 1 !== preg_match( '/^[a-z0-9-]+$/', $slug ) || ! WP_Block_Type_Registry::get_instance()->is_registered( 'gridpixl/' . $slug ) ) {
+			if ( '' === $slug || ! WP_Block_Type_Registry::get_instance()->is_registered( 'gridpixl/' . $slug ) ) {
 				continue;
 			}
 
 			$style = $this->sanitize_style( $slug, $values );
 
 			if ( ! empty( $style ) ) {
-				$clean[ $slug ] = $style;
+				$clean[ $key ] = $style;
 			}
 		}
 
@@ -306,25 +323,19 @@ final class PresetManager {
 	 * Compiles the base styles, global variables and preset data to the CSS file, or deletes the file when there is no CSS.
 	 */
 	public function build_css(): void {
-		$preset_data = self::get();
-		$css = self::base_css() . GlobalStyles::css() . ( empty( $preset_data ) ? '' : PresetCompiler::compile( $preset_data ) );
+		$preset_data = $this->get();
+		$css         = $this->base_css() . $this->global_styles->css() . ( empty( $preset_data ) ? '' : PresetCompiler::compile( $preset_data ) );
 
-		if ( '' === trim( $css ) ) {
-			PostAssetsStorage::delete( self::SOURCE, 'css' );
-		} else {
-			PostAssetsStorage::save( self::SOURCE, 'css', $css );
-		}
-
-		update_option( self::VERSION_OPTION, Compiler::version() );
+		$this->storage->save_or_delete( self::SOURCE, 'css', $css );
 	}
 
 	/**
-	 * Reads the shared base stylesheet shipped with the plugin.
+	 * Reads the base stylesheet.
 	 *
 	 * @return string CSS, or '' when the file is missing.
 	 */
-	private static function base_css(): string {
-		$file = GRIDPIXL_BLOCKS_ASSETS_PATH . 'css/global.min.css';
+	private function base_css(): string {
+		$file = GRIDPIXL_BLOCKS_ASSETS_PATH . self::BASE_FILE;
 
 		return file_exists( $file ) ? (string) file_get_contents( $file ) : ''; // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- Local plugin file.
 	}

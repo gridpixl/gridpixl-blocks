@@ -32,6 +32,10 @@
             "type": "string",
             "default": ""
         },
+        "part": {
+            "type": "string",
+            "default": ""
+        },
         "htmlAttributes": {
             "type": "array",
             "default": [],

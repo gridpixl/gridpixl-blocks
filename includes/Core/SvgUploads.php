@@ -3,23 +3,21 @@
 namespace GridPixl\Blocks\Core;
 
 use enshrined\svgSanitize\Sanitizer;
-use GridPixl\Blocks\Traits\Singleton;
+use GridPixl\Blocks\Contracts\HasHooks;
 
 defined( 'ABSPATH' ) || exit;
 
 /**
  * Allows SVG uploads to the media library for users who can upload files, sanitizing each file.
  */
-final class SvgUploads {
-
-	use Singleton;
+final class SvgUploads implements HasHooks {
 
 	private const MIME = 'image/svg+xml';
 
 	/**
 	 * Hooks the MIME, file type, sanitize and media modal filters.
 	 */
-	public function init(): void {
+	public function register_hooks(): void {
 		add_filter( 'upload_mimes', [ $this, 'allow_svg' ] );
 		add_filter( 'wp_check_filetype_and_ext', [ $this, 'check_filetype' ], 10, 4 );
 		add_filter( 'wp_handle_upload_prefilter', [ $this, 'sanitize_upload' ] );

@@ -1,0 +1,40 @@
+{
+    "$schema": "https://schemas.wp.org/trunk/block.json",
+    "apiVersion": 3,
+    "name": "gridpixl/counter",
+    "title": "Counter",
+    "category": "gridpixl-blocks",
+    "description": "A number that counts up when it scrolls into view, with an optional prefix, suffix and title.",
+    "keywords": [
+        "counter",
+        "number",
+        "count up",
+        "stats",
+        "gridpixl"
+    ],
+    "supports": {
+        "html": false,
+        "customClassName": false,
+        "customCSS": false,
+        "gridpixlOwnsChildren": ["text", "heading"]
+    },
+    "attributes": {
+        "duration": {
+            "type": "number",
+            "default": 2
+        }
+    },
+    "allowedBlocks": [
+        "gridpixl/text",
+        "gridpixl/heading"
+    ],
+    "providesContext": {
+        "gridpixl/counter": "uniqueId"
+    },
+    "textdomain": "gridpixl-blocks",
+    "editorScript": "file:./index.js",
+    "render": "file:./render.php",
+    "editorStyle": [
+        "gridpixl-blocks-shared"
+    ]
+}

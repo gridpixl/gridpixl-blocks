@@ -2,7 +2,7 @@
 
 namespace GridPixl\Blocks\Assets\Css\Controls;
 
-use GridPixl\Blocks\Assets\Css\Support\AbstractControl;
+defined( 'ABSPATH' ) || exit;
 
 /**
  * Generates a rule from a color value, dropped when it is not a safe CSS color.

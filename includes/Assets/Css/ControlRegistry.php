@@ -6,6 +6,7 @@ use GridPixl\Blocks\Assets\Css\Controls\Background;
 use GridPixl\Blocks\Assets\Css\Controls\Border;
 use GridPixl\Blocks\Assets\Css\Controls\BoxShadow;
 use GridPixl\Blocks\Assets\Css\Controls\Color;
+use GridPixl\Blocks\Assets\Css\Controls\ControlInterface;
 use GridPixl\Blocks\Assets\Css\Controls\Dimensions;
 use GridPixl\Blocks\Assets\Css\Controls\DirectValue;
 use GridPixl\Blocks\Assets\Css\Controls\Filter;
@@ -13,7 +14,8 @@ use GridPixl\Blocks\Assets\Css\Controls\Number;
 use GridPixl\Blocks\Assets\Css\Controls\Offset;
 use GridPixl\Blocks\Assets\Css\Controls\Transition;
 use GridPixl\Blocks\Assets\Css\Controls\Typography;
-use GridPixl\Blocks\Assets\Css\Support\ControlInterface;
+
+defined( 'ABSPATH' ) || exit;
 
 /**
  * Maps schema control types to their CSS generator classes and caches one instance per type.

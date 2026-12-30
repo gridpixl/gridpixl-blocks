@@ -2,8 +2,7 @@
 
 namespace GridPixl\Blocks\Assets\Css\Controls;
 
-use GridPixl\Blocks\Assets\Css\Support\AbstractControl;
-use GridPixl\Blocks\Assets\Css\Support\ControlInterface;
+defined( 'ABSPATH' ) || exit;
 
 /**
  * Generates border CSS: style, width, color and radius.

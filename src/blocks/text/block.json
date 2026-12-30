@@ -42,6 +42,7 @@
     },
     "usesContext": [
         "gridpixl/button",
+        "gridpixl/counter",
         "gridpixl/list-item"
     ],
     "example": {

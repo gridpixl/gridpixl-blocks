@@ -2,7 +2,7 @@
 
 namespace GridPixl\Blocks\Assets\Css;
 
-use GridPixl\Blocks\Assets\Css\Support\AbstractControl;
+use GridPixl\Blocks\Assets\Css\Controls\AbstractControl;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -32,7 +32,7 @@ class RuleGenerator {
 	 *
 	 * @param array       $schema Style schema keyed by attribute.
 	 * @param array       $attrs  Block attributes, including `uniqueId`; style values only for preset data rules.
-	 * @param string|null $scope  Block class selector for preset data rules: they then target it at zero specificity.
+	 * @param string|null $scope  Block selector for preset data rules, with the specificity of one class.
 	 * @return string Generated CSS, normal rules before hover rules.
 	 */
 	public function generate( array $schema, array $attrs, ?string $scope = null ): string {
@@ -49,10 +49,11 @@ class RuleGenerator {
 		$hover_wrappers = [ $wrapper . ':hover', '.' . self::HOVER_GROUP_CLASS . ':hover ' . $wrapper ];
 
 		if ( null !== $scope ) {
-			$wrapper        = ':where(' . $scope . ')';
+			// Scoped hover rules stay at one class too, so a block's own normal value also wins on hover.
+			$wrapper        = $scope;
 			$hover_wrappers = [
-				':where(' . $scope . ':hover)',
-				':where(.' . self::HOVER_GROUP_CLASS . ':hover ' . $scope . ')',
+				$scope . ':where(:hover)',
+				$scope . ':where(.' . self::HOVER_GROUP_CLASS . ':hover *)',
 			];
 		}
 

@@ -1,6 +1,8 @@
 <?php
 
-namespace GridPixl\Blocks\Assets\Css\Support;
+namespace GridPixl\Blocks\Assets\Css\Controls;
+
+defined( 'ABSPATH' ) || exit;
 
 /**
  * Base CSS generator with shared helpers for lengths, units, rules and responsive media queries.

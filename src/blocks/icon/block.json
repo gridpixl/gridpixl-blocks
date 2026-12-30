@@ -49,7 +49,6 @@
     "editorScript": "file:./index.js",
     "render": "file:./render.php",
     "editorStyle": [
-        "gridpixl-blocks-shared",
-        "file:./index.css"
+        "gridpixl-blocks-shared"
     ]
 }

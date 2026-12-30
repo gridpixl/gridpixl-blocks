@@ -2,26 +2,40 @@
 
 namespace GridPixl\Blocks\Core;
 
-use GridPixl\Blocks\Traits\Singleton;
+use GridPixl\Blocks\Admin\AdminPage;
+use GridPixl\Blocks\Contracts\HasHooks;
+
+defined( 'ABSPATH' ) || exit;
 
 /**
  * Registers the plugin's blocks and their block inserter category.
  */
-final class BlockManager {
-
-	use Singleton;
+final class BlockManager implements HasHooks {
 
 	/**
 	 * Block folder names in inserter order. Blocks not listed here are registered after these.
 	 */
-	public const BLOCK_ORDER = [ 'container', 'heading', 'text', 'icon', 'image', 'button', 'list', 'list-item' ];
+	public const BLOCK_ORDER = [ 'container', 'heading', 'text', 'icon', 'image', 'button', 'list', 'list-item', 'counter' ];
+
+	/**
+	 * Creates the block manager.
+	 *
+	 * @param PresetManager $presets       Presets offered in the editor.
+	 * @param GlobalStyles  $global_styles Global colors and fonts offered in the editor.
+	 */
+	public function __construct(
+		private readonly PresetManager $presets,
+		private readonly GlobalStyles $global_styles,
+	) {}
 
 	/**
 	 * Hooks category and block registration.
 	 */
-	public function init(): void {
+	public function register_hooks(): void {
 		add_filter( 'block_categories_all', [ $this, 'register_category' ], 10 );
 		add_action( 'init', [ $this, 'register_blocks' ], 10 );
+
+		add_action( 'enqueue_block_editor_assets', [ $this, 'register_editor_assets' ] );
 	}
 
 	/**
@@ -64,5 +78,37 @@ final class BlockManager {
 		foreach ( $files as $file ) {
 			register_block_type_from_metadata( $file );
 		}
+	}
+
+	/**
+	 * Registers the shared editor script and stylesheet, and hands the presets and global styles to the script.
+	 */
+	public function register_editor_assets(): void {
+		$shared_asset = require GRIDPIXL_BLOCKS_ASSETS_PATH . 'shared/index.asset.php';
+
+		wp_register_style(
+			'gridpixl-blocks-shared',
+			GRIDPIXL_BLOCKS_ASSETS . 'shared/index.css',
+			[],
+			$shared_asset[ 'version' ],
+		);
+
+		wp_register_script(
+			'gridpixl-blocks-shared',
+			GRIDPIXL_BLOCKS_ASSETS . 'shared/index.js',
+			$shared_asset[ 'dependencies' ],
+			$shared_asset[ 'version' ],
+			true,
+		);
+
+		// presets for the preset picker, the admin link to edit one, and the global colors and fonts for the
+		// color and font controls.
+		wp_add_inline_script(
+			'gridpixl-blocks-shared',
+			'window.gridpixlStylePresets = ' . wp_json_encode( $this->presets->preset_options(), JSON_HEX_TAG ) . ';'
+			. 'window.gridpixlPresetUrl = ' . wp_json_encode( AdminPage::route_url( '/design/presets/' ), JSON_HEX_TAG | JSON_UNESCAPED_SLASHES ) . ';'
+			. 'window.gridpixlGlobalStyles = ' . wp_json_encode( $this->global_styles->editor_config(), JSON_HEX_TAG ) . ';',
+			'before',
+		);
 	}
 }

@@ -1,6 +1,8 @@
 <?php
 
-namespace GridPixl\Blocks\Assets\Css\Support;
+namespace GridPixl\Blocks\Assets\Css\Controls;
+
+defined( 'ABSPATH' ) || exit;
 
 /**
  * CSS generator for one schema control type.

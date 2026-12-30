@@ -3,7 +3,7 @@
 namespace GridPixl\Blocks\Render;
 
 use enshrined\svgSanitize\Sanitizer;
-use GridPixl\Blocks\Assets\Css\PresetCompiler;
+use GridPixl\Blocks\Assets\PresetCompiler;
 use GridPixl\Blocks\Assets\Css\RuleGenerator;
 use WP_HTML_Tag_Processor;
 
@@ -21,7 +21,7 @@ final class Helpers {
 	private const INTERACTIVE_TAGS = [ 'A', 'BUTTON', 'DETAILS', 'EMBED', 'IFRAME', 'INPUT', 'LABEL', 'SELECT', 'TEXTAREA' ];
 
 	/**
-	 * Builds a block's wrapper attributes: core block classes, the unique class and the user's HTML attributes.
+	 * Builds a block's wrapper attributes: core block classes, the unique, preset and part classes, and the user's HTML attributes.
 	 *
 	 * @param array $attributes Block attributes.
 	 * @param array $extra      Extra attributes; `class` is merged, others override.
@@ -35,6 +35,8 @@ final class Helpers {
 			self::unique_class( $attributes[ 'uniqueId' ] ?? '' ),
 			// preset chosen in the block's Style tab.
 			PresetCompiler::preset_class( $attributes[ 'preset' ] ?? '' ),
+			// Part of the parent block, which its presets can style.
+			PresetCompiler::part_class( $attributes[ 'part' ] ?? '' ),
 			// Hover group: hovering this block shows its inner blocks' hover styles.
 			true === ( $attributes[ 'hoverChildren' ] ?? false ) ? RuleGenerator::HOVER_GROUP_CLASS : '',
 			$html[ 'class' ] ?? '',

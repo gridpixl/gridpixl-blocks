@@ -2,7 +2,7 @@
 
 namespace GridPixl\Blocks\Assets\Css\Controls;
 
-use GridPixl\Blocks\Assets\Css\Support\AbstractControl;
+defined( 'ABSPATH' ) || exit;
 
 /**
  * Outputs a string or number value as-is for the given property.

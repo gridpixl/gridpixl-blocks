@@ -2,11 +2,10 @@
 
 namespace GridPixl\Blocks\Admin;
 
-use GridPixl\Blocks\Core\AssetsManager;
+use GridPixl\Blocks\Contracts\HasHooks;
 use GridPixl\Blocks\Core\BlockManager;
 use GridPixl\Blocks\Core\GlobalStyles;
 use GridPixl\Blocks\Core\PresetManager;
-use GridPixl\Blocks\Traits\Singleton;
 use WP_Block_Editor_Context;
 use WP_Block_Type_Registry;
 
@@ -17,23 +16,28 @@ defined( 'ABSPATH' ) || exit;
  * screens (Welcome, Design and the presets) are routes after the `#` in the URL, so this class only mounts the app
  * and hands it its data.
  */
-final class Dashboard {
-
-	use Singleton;
-
-	/** Menu slug of the top-level menu and the admin page. */
-	public const SLUG = 'gridpixl-blocks';
+final class Dashboard implements HasHooks {
 
 	/** Script and style handle of the admin app. */
 	private const HANDLE = 'gridpixl-dashboard';
 
-	/** Hook suffix of the admin page, which is also its screen ID. */
-	private string $hook_suffix = '';
+	/**
+	 * Creates the dashboard.
+	 *
+	 * @param BlockManager  $blocks        Owner of the shared editor assets.
+	 * @param PresetManager $presets       Preset data the app edits.
+	 * @param GlobalStyles  $global_styles Global colors and fonts the app edits.
+	 */
+	public function __construct(
+		private readonly BlockManager $blocks,
+		private readonly PresetManager $presets,
+		private readonly GlobalStyles $global_styles,
+	) {}
 
 	/**
 	 * Hooks the menu and the page assets.
 	 */
-	public function init(): void {
+	public function register_hooks(): void {
 		add_action( 'admin_menu', [ $this, 'register_menu' ] );
 		add_action( 'admin_enqueue_scripts', [ $this, 'enqueue' ] );
 	}
@@ -46,50 +50,40 @@ final class Dashboard {
 			__( 'GridPixl', 'gridpixl-blocks' ),
 			__( 'GridPixl', 'gridpixl-blocks' ),
 			'manage_options',
-			self::SLUG,
+			AdminPage::SLUG,
 			[ $this, 'render' ],
 			'dashicons-layout',
 			58,
 		);
 
 		// Names the automatic first submenu item; the app opens its Home route.
-		$this->hook_suffix = (string) add_submenu_page(
-			self::SLUG,
-			__( 'Home', 'gridpixl-blocks' ),
+		add_submenu_page(
+			AdminPage::SLUG,
+			__( 'GridPixl', 'gridpixl-blocks' ),
 			__( 'Home', 'gridpixl-blocks' ),
 			'manage_options',
-			self::SLUG,
+			AdminPage::SLUG,
 			[ $this, 'render' ],
 		);
 
-		// A slug that is a URL is used as the link as it is, so this item opens the Design route.
+		// A slug that is a URL is used as the link as it is, so these items open routes of the app.
 		add_submenu_page(
-			self::SLUG,
+			AdminPage::SLUG,
 			__( 'Design', 'gridpixl-blocks' ),
 			__( 'Design', 'gridpixl-blocks' ),
 			'manage_options',
-			'admin.php?page=' . self::SLUG . '#/design',
+			'admin.php?page=' . AdminPage::SLUG . '#/design',
 			'',
 		);
-	}
 
-	/**
-	 * Returns the hook suffix of the admin page, which is also its screen ID.
-	 *
-	 * @return string Hook suffix, or '' before the menu is registered.
-	 */
-	public function hook_suffix(): string {
-		return $this->hook_suffix;
-	}
-
-	/**
-	 * Returns the admin URL of a route of the app.
-	 *
-	 * @param string $route Route, e.g. '/design/presets/button/default'.
-	 * @return string URL with the route after the '#'.
-	 */
-	public static function route_url( string $route = '' ): string {
-		return admin_url( 'admin.php?page=' . self::SLUG ) . ( '' !== $route ? '#' . $route : '' );
+		add_submenu_page(
+			AdminPage::SLUG,
+			__( 'Settings', 'gridpixl-blocks' ),
+			__( 'Settings', 'gridpixl-blocks' ),
+			'manage_options',
+			'admin.php?page=' . AdminPage::SLUG . '#/settings',
+			'',
+		);
 	}
 
 	/**
@@ -105,11 +99,11 @@ final class Dashboard {
 	 * @param string $hook Current admin page hook suffix.
 	 */
 	public function enqueue( string $hook ): void {
-		if ( '' === $this->hook_suffix || $hook !== $this->hook_suffix ) {
+		if ( AdminPage::SCREEN_ID !== $hook ) {
 			return;
 		}
 
-		AssetsManager::instance()->register_shared_assets();
+		$this->blocks->register_editor_assets();
 
 		wp_enqueue_media();
 
@@ -188,8 +182,8 @@ final class Dashboard {
 			'window.gridpixlDashboard = ' . wp_json_encode(
 				[
 					'settings'   => $settings,
-					'presetData' => (object) PresetManager::get(),
-					'globals'    => GlobalStyles::editor_config(),
+					'presetData' => (object) $this->presets->get(),
+					'globals'    => $this->global_styles->editor_config(),
 					'blockOrder' => BlockManager::BLOCK_ORDER,
 					'version'    => GRIDPIXL_BLOCKS_VERSION,
 					'newPageUrl' => admin_url( 'post-new.php?post_type=page' ),

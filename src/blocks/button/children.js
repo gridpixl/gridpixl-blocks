@@ -5,17 +5,18 @@ const ARROW_RIGHT_SVG = '<svg stroke="currentColor" fill="currentColor" stroke-w
 /**
  * Child blocks a Button may hold, at most one of each, in default order.
  * `attributes` seed the template and re-added children; Text is a <span> because it sits inside a link.
+ * `metadata.name` is the name shown in the List View.
  */
 export const BUTTON_CHILDREN = [
     {
         name: 'gridpixl/text',
         label: __('Text', 'gridpixl-blocks'),
-        attributes: { tag: 'span', content: __('Button', 'gridpixl-blocks') },
+        attributes: { metadata: { name: __('Button Text', 'gridpixl-blocks') }, tag: 'span', content: __('Button', 'gridpixl-blocks') },
     },
     {
         name: 'gridpixl/icon',
         label: __('Icon', 'gridpixl-blocks'),
-        attributes: { icon: { library: 'fa', name: 'FaArrowRight', svg: ARROW_RIGHT_SVG } },
+        attributes: { metadata: { name: __('Button Icon', 'gridpixl-blocks') }, icon: { library: 'fa', name: 'FaArrowRight', svg: ARROW_RIGHT_SVG } },
     },
 ]
 

@@ -25,6 +25,10 @@
             "type": "string",
             "default": ""
         },
+        "part": {
+            "type": "string",
+            "default": ""
+        },
         "htmlAttributes": {
             "type": "array",
             "default": [],
@@ -208,6 +212,7 @@
     },
     "usesContext": [
         "gridpixl/button",
+        "gridpixl/counter",
         "gridpixl/list-item"
     ],
     "example": {

@@ -3,7 +3,7 @@
         'name' => 'gridpixl/gridpixl-blocks',
         'pretty_version' => 'dev-main',
         'version' => 'dev-main',
-        'reference' => '2d896c2993e016a34bb52b5b03919f16da2d4c8c',
+        'reference' => '4060adb59baef5408bd396846153dcc073934b19',
         'type' => 'wordpress-plugin',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
@@ -22,7 +22,7 @@
         'gridpixl/gridpixl-blocks' => array(
             'pretty_version' => 'dev-main',
             'version' => 'dev-main',
-            'reference' => '2d896c2993e016a34bb52b5b03919f16da2d4c8c',
+            'reference' => '4060adb59baef5408bd396846153dcc073934b19',
             'type' => 'wordpress-plugin',
             'install_path' => __DIR__ . '/../../',
             'aliases' => array(),

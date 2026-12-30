@@ -18,7 +18,10 @@ return array(
 			'html' => false,
 			'customClassName' => false,
 			'customCSS' => false,
-			'gridpixlOwnsChildren' => true
+			'gridpixlOwnsChildren' => array(
+				'text',
+				'icon'
+			)
 		),
 		'attributes' => array(
 			'uniqueId' => array(
@@ -26,6 +29,10 @@ return array(
 				'default' => ''
 			),
 			'preset' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'part' => array(
 				'type' => 'string',
 				'default' => ''
 			),
@@ -298,8 +305,7 @@ return array(
 		'editorScript' => 'file:./index.js',
 		'render' => 'file:./render.php',
 		'editorStyle' => array(
-			'gridpixl-blocks-shared',
-			'file:./index.css'
+			'gridpixl-blocks-shared'
 		)
 	),
 	'container' => array(
@@ -333,6 +339,10 @@ return array(
 				'default' => ''
 			),
 			'preset' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'part' => array(
 				'type' => 'string',
 				'default' => ''
 			),
@@ -611,6 +621,289 @@ return array(
 			'gridpixl-blocks-shared'
 		)
 	),
+	'counter' => array(
+		'$schema' => 'https://schemas.wp.org/trunk/block.json',
+		'apiVersion' => 3,
+		'name' => 'gridpixl/counter',
+		'title' => 'Counter',
+		'category' => 'gridpixl-blocks',
+		'description' => 'A number that counts up when it scrolls into view, with an optional prefix, suffix and title.',
+		'keywords' => array(
+			'counter',
+			'number',
+			'count up',
+			'stats',
+			'gridpixl'
+		),
+		'supports' => array(
+			'html' => false,
+			'customClassName' => false,
+			'customCSS' => false,
+			'gridpixlOwnsChildren' => array(
+				'text',
+				'heading'
+			)
+		),
+		'attributes' => array(
+			'uniqueId' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'preset' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'part' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'htmlAttributes' => array(
+				'type' => 'array',
+				'default' => array(
+					
+				),
+				'items' => array(
+					'type' => 'object'
+				)
+			),
+			'display' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'flexDirection' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'justifyContent' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'alignItems' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'flexWrap' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'gridColumns' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'justifyItems' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'columnGap' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'rowGap' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'margin' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'padding' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'width' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'height' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'minWidth' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'maxWidth' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'minHeight' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'maxHeight' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'aspectRatio' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'objectFit' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'objectPosition' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'overflow' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'position' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'offset' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'zIndex' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'anchorOffset' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'typography' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'color' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'textAlign' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'background' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'border' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'opacity' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'boxShadow' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'filter' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'backdropFilter' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'transition' => array(
+				'type' => 'array',
+				'default' => array(
+					
+				),
+				'items' => array(
+					'type' => 'object'
+				)
+			),
+			'hover' => array(
+				'type' => 'object',
+				'default' => array(
+					
+				)
+			),
+			'hoverChildren' => array(
+				'type' => 'boolean',
+				'default' => false
+			),
+			'duration' => array(
+				'type' => 'number',
+				'default' => 2
+			)
+		),
+		'allowedBlocks' => array(
+			'gridpixl/text',
+			'gridpixl/heading'
+		),
+		'providesContext' => array(
+			'gridpixl/counter' => 'uniqueId'
+		),
+		'textdomain' => 'gridpixl-blocks',
+		'editorScript' => 'file:./index.js',
+		'render' => 'file:./render.php',
+		'editorStyle' => array(
+			'gridpixl-blocks-shared'
+		)
+	),
 	'heading' => array(
 		'$schema' => 'https://schemas.wp.org/trunk/block.json',
 		'apiVersion' => 3,
@@ -635,6 +928,10 @@ return array(
 				'default' => ''
 			),
 			'preset' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'part' => array(
 				'type' => 'string',
 				'default' => ''
 			),
@@ -931,6 +1228,10 @@ return array(
 				'type' => 'string',
 				'default' => ''
 			),
+			'part' => array(
+				'type' => 'string',
+				'default' => ''
+			),
 			'htmlAttributes' => array(
 				'type' => 'array',
 				'default' => array(
@@ -1192,8 +1493,7 @@ return array(
 		'editorScript' => 'file:./index.js',
 		'render' => 'file:./render.php',
 		'editorStyle' => array(
-			'gridpixl-blocks-shared',
-			'file:./index.css'
+			'gridpixl-blocks-shared'
 		)
 	),
 	'image' => array(
@@ -1219,6 +1519,10 @@ return array(
 				'default' => ''
 			),
 			'preset' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'part' => array(
 				'type' => 'string',
 				'default' => ''
 			),
@@ -1486,8 +1790,7 @@ return array(
 		'editorScript' => 'file:./index.js',
 		'render' => 'file:./render.php',
 		'editorStyle' => array(
-			'gridpixl-blocks-shared',
-			'file:./index.css'
+			'gridpixl-blocks-shared'
 		)
 	),
 	'list' => array(
@@ -1508,7 +1811,11 @@ return array(
 			'html' => false,
 			'customClassName' => false,
 			'customCSS' => false,
-			'gridpixlOwnsChildren' => true
+			'gridpixlOwnsChildren' => array(
+				'list-item',
+				'icon',
+				'text'
+			)
 		),
 		'attributes' => array(
 			'uniqueId' => array(
@@ -1516,6 +1823,10 @@ return array(
 				'default' => ''
 			),
 			'preset' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'part' => array(
 				'type' => 'string',
 				'default' => ''
 			),
@@ -1828,8 +2139,7 @@ return array(
 		'editorScript' => 'file:./index.js',
 		'render' => 'file:./render.php',
 		'editorStyle' => array(
-			'gridpixl-blocks-shared',
-			'file:./index.css'
+			'gridpixl-blocks-shared'
 		)
 	),
 	'list-item' => array(
@@ -1859,6 +2169,10 @@ return array(
 				'default' => ''
 			),
 			'preset' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'part' => array(
 				'type' => 'string',
 				'default' => ''
 			),
@@ -2149,6 +2463,10 @@ return array(
 				'type' => 'string',
 				'default' => ''
 			),
+			'part' => array(
+				'type' => 'string',
+				'default' => ''
+			),
 			'htmlAttributes' => array(
 				'type' => 'array',
 				'default' => array(
@@ -2402,6 +2720,7 @@ return array(
 		),
 		'usesContext' => array(
 			'gridpixl/button',
+			'gridpixl/counter',
 			'gridpixl/list-item'
 		),
 		'example' => array(

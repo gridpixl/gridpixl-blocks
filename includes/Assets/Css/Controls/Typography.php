@@ -2,7 +2,7 @@
 
 namespace GridPixl\Blocks\Assets\Css\Controls;
 
-use GridPixl\Blocks\Assets\Css\Support\AbstractControl;
+defined( 'ABSPATH' ) || exit;
 
 /**
  * Generates typography CSS: font and text properties plus responsive size and spacing.

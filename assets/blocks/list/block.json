@@ -16,7 +16,11 @@
         "html": false,
         "customClassName": false,
         "customCSS": false,
-        "gridpixlOwnsChildren": true
+        "gridpixlOwnsChildren": [
+            "list-item",
+            "icon",
+            "text"
+        ]
     },
     "attributes": {
         "uniqueId": {
@@ -24,6 +28,10 @@
             "default": ""
         },
         "preset": {
+            "type": "string",
+            "default": ""
+        },
+        "part": {
             "type": "string",
             "default": ""
         },
@@ -266,7 +274,6 @@
     "editorScript": "file:./index.js",
     "render": "file:./render.php",
     "editorStyle": [
-        "gridpixl-blocks-shared",
-        "file:./index.css"
+        "gridpixl-blocks-shared"
     ]
 }

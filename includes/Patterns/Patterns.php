@@ -2,7 +2,7 @@
 
 namespace GridPixl\Blocks\Patterns;
 
-use GridPixl\Blocks\Traits\Singleton;
+use GridPixl\Blocks\Contracts\HasHooks;
 use WP_Error;
 use WP_REST_Request;
 use WP_REST_Response;
@@ -14,9 +14,7 @@ defined( 'ABSPATH' ) || exit;
  * The pattern manager: picks the pattern source, serves it through the REST API and loads the editor button and
  * modal. The editor only talks to these routes, so a remote source can replace the local one without a change there.
  */
-final class Patterns {
-
-	use Singleton;
+final class Patterns implements HasHooks {
 
 	/** REST namespace of the plugin. */
 	private const REST_NAMESPACE = 'gridpixl-blocks/v1';
@@ -25,9 +23,16 @@ final class Patterns {
 	private const HANDLE = 'gridpixl-patterns';
 
 	/**
+	 * Creates the pattern manager.
+	 *
+	 * @param PatternSource $default_source Source used unless a filter returns another one.
+	 */
+	public function __construct( private readonly PatternSource $default_source ) {}
+
+	/**
 	 * Hooks the REST routes and the editor assets.
 	 */
-	public function init(): void {
+	public function register_hooks(): void {
 		add_action( 'rest_api_init', [ $this, 'register_routes' ] );
 		add_action( 'enqueue_block_editor_assets', [ $this, 'enqueue' ] );
 	}
@@ -38,9 +43,9 @@ final class Patterns {
 	 * @return PatternSource Source of the patterns.
 	 */
 	public function source(): PatternSource {
-		$source = apply_filters( 'gridpixl_blocks_pattern_source', new LocalPatternSource() );
+		$source = apply_filters( 'gridpixl_blocks_pattern_source', $this->default_source );
 
-		return $source instanceof PatternSource ? $source : new LocalPatternSource();
+		return $source instanceof PatternSource ? $source : $this->default_source;
 	}
 
 	/**

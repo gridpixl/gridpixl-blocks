@@ -4,7 +4,7 @@ Tags: blocks, gutenberg, block editor, page builder, block patterns
 Requires at least: 7.0
 Tested up to: 7.2
 Requires PHP: 8.2
-Stable tag: 1.0.1
+Stable tag: 1.1.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -23,6 +23,7 @@ GridPixl Blocks is a set of Gutenberg blocks built around one design system. Set
 * **Image**: an image with responsive sizing, an optional link and full styling control.
 * **Button**: a call-to-action link with text and an optional icon.
 * **List**: a bulleted or icon list. Each item is a List Item block with an icon and text.
+* **Counter**: a number that counts up when it scrolls into view, with an optional prefix, suffix and title.
 
 **One design system for every block**
 
@@ -127,6 +128,16 @@ The source code is available at [https://github.com/gridpixl/gridpixl-blocks](ht
 * [Inter](https://github.com/rsms/inter) font, Copyright 2016 The Inter Project Authors (SIL Open Font License 1.1). It is stored in assets/fonts/ with its license.
 
 == Changelog ==
+
+= 1.1.0 =
+* New: Counter block, a number that counts up when it scrolls into view, with a prefix, suffix and title.
+* New: Settings page with a tool to regenerate the plugin's CSS and script files.
+* Improved: inner blocks of Button, List Item and Counter have clear names in the List View.
+* Improved: generated files are rebuilt automatically after a plugin update.
+* Fixed: linked Buttons keep their default and preset colors instead of the theme's link colors.
+* Fixed: pasted blocks and inserted patterns no longer share styles with the original.
+* Fixed: previews show your unsaved style changes.
+* Note: if you use a page cache, clear it after updating.
 
 = 1.0.1 =
 * Improved: the front end loads fewer stylesheet.

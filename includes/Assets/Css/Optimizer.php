@@ -2,6 +2,8 @@
 
 namespace GridPixl\Blocks\Assets\Css;
 
+defined( 'ABSPATH' ) || exit;
+
 /**
  * Merges simple CSS rules by media query and selector, keeping the last value of each property.
  * Handles flat rules and single-level @media blocks only.

@@ -5,17 +5,18 @@ const CHECK_SVG = '<svg stroke="currentColor" fill="currentColor" stroke-width="
 /**
  * Child blocks a List Item may hold, at most one of each, in default order.
  * `attributes` seed the template and re-added children; Text is a <span> to match the icon beside it.
+ * `metadata.name` is the name shown in the List View.
  */
 export const LIST_ITEM_CHILDREN = [
     {
         name: 'gridpixl/icon',
         label: __('Icon', 'gridpixl-blocks'),
-        attributes: { icon: { library: 'fa', name: 'FaCheck', svg: CHECK_SVG } },
+        attributes: { metadata: { name: __('List Icon', 'gridpixl-blocks') }, icon: { library: 'fa', name: 'FaCheck', svg: CHECK_SVG } },
     },
     {
         name: 'gridpixl/text',
         label: __('Text', 'gridpixl-blocks'),
-        attributes: { tag: 'span', content: __('List item', 'gridpixl-blocks') },
+        attributes: { metadata: { name: __('List Text', 'gridpixl-blocks') }, tag: 'span', content: __('List item', 'gridpixl-blocks') },
     },
 ]
 

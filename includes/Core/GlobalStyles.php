@@ -2,7 +2,7 @@
 
 namespace GridPixl\Blocks\Core;
 
-use GridPixl\Blocks\Traits\Singleton;
+use GridPixl\Blocks\Contracts\HasHooks;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -10,9 +10,7 @@ defined( 'ABSPATH' ) || exit;
  * Stores the global colors and fonts and turns them into CSS variables.
  * Blocks refer to them as `var(--gridpixl-primary-color)`, so changing a global value updates every block that uses it.
  */
-final class GlobalStyles {
-
-	use Singleton;
+final class GlobalStyles implements HasHooks {
 
 	/** Option holding the global styles: [ 'colors' => …, 'custom' => [ { id, name, color } ], 'fonts' => …, 'customFonts' => [ { id, name, font } ] ]. */
 	public const OPTION = 'gridpixl_global_styles';
@@ -46,7 +44,7 @@ final class GlobalStyles {
 	/**
 	 * Registers the setting.
 	 */
-	public function init(): void {
+	public function register_hooks(): void {
 		add_action( 'init', [ $this, 'register_setting' ] );
 	}
 
@@ -99,7 +97,7 @@ final class GlobalStyles {
 	 *
 	 * @return array [ 'colors' => key => color, 'custom' => [ { id, name, color } ], 'fonts' => key => font family, 'customFonts' => [ { id, name, font } ] ].
 	 */
-	public static function get(): array {
+	public function get(): array {
 		$value = get_option( self::OPTION, [] );
 		$value = is_array( $value ) ? $value : [];
 
@@ -116,8 +114,8 @@ final class GlobalStyles {
 	 *
 	 * @return array Same shape as get() (colors filled with the defaults, fonts only the chosen ones), with `colors` and `fonts` as objects.
 	 */
-	public static function editor_config(): array {
-		$styles = self::get();
+	public function editor_config(): array {
+		$styles = $this->get();
 
 		$styles[ 'colors' ] = (object) $styles[ 'colors' ];
 		$styles[ 'fonts' ]  = (object) $styles[ 'fonts' ];
@@ -206,8 +204,8 @@ final class GlobalStyles {
 	 *
 	 * @return string CSS, or '' when nothing is set.
 	 */
-	public static function css(): string {
-		$styles = self::get();
+	public function css(): string {
+		$styles = $this->get();
 		$vars   = '';
 
 		foreach ( self::COLOR_KEYS as $key ) {

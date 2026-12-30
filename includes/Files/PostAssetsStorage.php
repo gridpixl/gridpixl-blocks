@@ -2,6 +2,8 @@
 
 namespace GridPixl\Blocks\Files;
 
+defined( 'ABSPATH' ) || exit;
+
 /**
  * Reads and writes asset files in the plugin upload directory: post-{id}.{type} for posts,
  * {key}.{type} for sources without a post (theme templates, patterns, widgets).
@@ -23,12 +25,12 @@ class PostAssetsStorage {
 	 * @param string $content File content.
 	 * @return bool True on success; false for an invalid post, type, empty content or write failure.
 	 */
-	public static function save( int|string $source, string $type, string $content ): bool {
-		if ( ! self::is_valid_source( $source ) ) {
+	public function save( int|string $source, string $type, string $content ): bool {
+		if ( ! $this->is_valid_source( $source ) ) {
 			return false;
 		}
 
-		if ( ! self::is_allowed_type( $type ) ) {
+		if ( ! $this->is_allowed_type( $type ) ) {
 			return false;
 		}
 
@@ -40,7 +42,19 @@ class PostAssetsStorage {
 			return false;
 		}
 
-		return file_put_contents( self::path( $source, $type ), $content ) !== false;
+		return file_put_contents( $this->path( $source, $type ), $content ) !== false;
+	}
+
+	/**
+	 * Writes a source's asset file, or deletes it when there is no content, so a stale file is never loaded.
+	 *
+	 * @param int|string $source  Post ID, or a source key such as template-ab12cd.
+	 * @param string     $type    File type: css, js or json.
+	 * @param string     $content File content.
+	 * @return bool True when the file was saved or deleted successfully.
+	 */
+	public function save_or_delete( int|string $source, string $type, string $content ): bool {
+		return '' === trim( $content ) ? $this->delete( $source, $type ) : $this->save( $source, $type, $content );
 	}
 
 	/**
@@ -50,12 +64,12 @@ class PostAssetsStorage {
 	 * @param string $type    File type.
 	 * @return bool True when the file is gone or never existed; false for an invalid type or when the file could not be deleted.
 	 */
-	public static function delete( int|string $source, string $type ): bool {
-		if ( ! self::is_valid_source( $source ) || ! self::is_allowed_type( $type ) ) {
+	public function delete( int|string $source, string $type ): bool {
+		if ( ! $this->is_valid_source( $source ) || ! $this->is_allowed_type( $type ) ) {
 			return false;
 		}
 
-		$path = self::path( $source, $type );
+		$path = $this->path( $source, $type );
 
 		if ( ! file_exists( $path ) ) {
 			return true;
@@ -67,18 +81,29 @@ class PostAssetsStorage {
 	}
 
 	/**
+	 * Deletes every generated CSS and script file in the upload directory.
+	 */
+	public function delete_all(): void {
+		foreach ( [ 'css', 'js' ] as $type ) {
+			foreach ( glob( GRIDPIXL_BLOCKS_UPLOAD_DIR . '*.min.' . $type ) ?: [] as $file ) {
+				wp_delete_file( $file );
+			}
+		}
+	}
+
+	/**
 	 * Checks whether a post's asset file exists.
 	 *
 	 * @param int|string $source Post ID, or a source key such as template-ab12cd.
 	 * @param string $type    File type.
 	 * @return bool True when the type is allowed and the file exists.
 	 */
-	public static function exists( int|string $source, string $type ): bool {
-		if ( ! self::is_valid_source( $source ) || ! self::is_allowed_type( $type ) ) {
+	public function exists( int|string $source, string $type ): bool {
+		if ( ! $this->is_valid_source( $source ) || ! $this->is_allowed_type( $type ) ) {
 			return false;
 		}
 
-		return file_exists( self::path( $source, $type ) );
+		return file_exists( $this->path( $source, $type ) );
 	}
 
 	/**
@@ -88,12 +113,12 @@ class PostAssetsStorage {
 	 * @param string $type    File type.
 	 * @return int Unix timestamp, or 0 when the file does not exist.
 	 */
-	public static function mtime( int|string $source, string $type ): int {
-		if ( ! self::exists( $source, $type ) ) {
+	public function mtime( int|string $source, string $type ): int {
+		if ( ! $this->exists( $source, $type ) ) {
 			return 0;
 		}
 
-		return (int) filemtime( self::path( $source, $type ) );
+		return (int) filemtime( $this->path( $source, $type ) );
 	}
 
 	/**
@@ -103,8 +128,8 @@ class PostAssetsStorage {
 	 * @param string $type    File type.
 	 * @return string File path.
 	 */
-	public static function path( int|string $source, string $type ): string {
-		return GRIDPIXL_BLOCKS_UPLOAD_DIR . self::filename( $source, $type );
+	public function path( int|string $source, string $type ): string {
+		return GRIDPIXL_BLOCKS_UPLOAD_DIR . $this->filename( $source, $type );
 	}
 
 	/**
@@ -114,8 +139,8 @@ class PostAssetsStorage {
 	 * @param string $type    File type.
 	 * @return string File URL.
 	 */
-	public static function url( int|string $source, string $type ): string {
-		return GRIDPIXL_BLOCKS_UPLOAD_URL . self::filename( $source, $type );
+	public function url( int|string $source, string $type ): string {
+		return GRIDPIXL_BLOCKS_UPLOAD_URL . $this->filename( $source, $type );
 	}
 
 	/**
@@ -123,10 +148,10 @@ class PostAssetsStorage {
 	 *
 	 * @param int|string $source Post ID, or a source key such as template-ab12cd.
 	 * @param string $type    File type.
-	 * @return string File name, e.g. post-12.min.css or template-ab12cd.min.css; other types keep a plain extension.
+	 * @return string File name, e.g. post-12.min.css, post-12.min.js or template-ab12cd.min.css; json keeps a plain extension.
 	 */
-	public static function filename( int|string $source, string $type ): string {
-		$extension = 'css' === $type ? 'min.css' : $type;
+	public function filename( int|string $source, string $type ): string {
+		$extension = in_array( $type, [ 'css', 'js' ], true ) ? 'min.' . $type : $type;
 
 		return ( is_int( $source ) ? 'post-' . $source : $source ) . '.' . $extension;
 	}
@@ -137,7 +162,7 @@ class PostAssetsStorage {
 	 * @param string $type File type.
 	 * @return bool True when the type is allowed.
 	 */
-	private static function is_allowed_type( string $type ): bool {
+	private function is_allowed_type( string $type ): bool {
 		return isset( self::$allowed_types[ $type ] );
 	}
 
@@ -147,7 +172,7 @@ class PostAssetsStorage {
 	 * @param int|string $source Post ID or source key.
 	 * @return bool True when the source can name a file.
 	 */
-	private static function is_valid_source( $source ): bool {
+	private function is_valid_source( $source ): bool {
 		return is_int( $source ) ? $source > 0 : 1 === preg_match( '/^[a-z0-9][a-z0-9-]{0,80}$/', $source );
 	}
 }
